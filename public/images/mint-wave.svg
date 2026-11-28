@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="mintFade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6F4EE"/>
+      <stop offset="1" stop-color="#CCE9DD"/>
+    </linearGradient>
+    <linearGradient id="mintFade2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#9FD9C0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#F4FBF7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M-80 760C160 560 330 600 520 720s330 180 520 60 400-260 660-120v320H-80Z" fill="url(#mintFade)" opacity=".85"/>
+  <path d="M-60 900c250-190 430-160 610-40s380 130 590 20 330-170 540-100v220H-60Z" fill="url(#mintFade2)" opacity=".7"/>
+  <g fill="none" stroke="#006B3F" stroke-opacity=".11" stroke-width="1.5">
+    <path d="M-40 690c280-220 470-120 660 20s420 190 620 60 300-160 460-90"/>
+    <path d="M-40 730c280-220 470-120 660 20s420 190 620 60 300-160 460-90"/>
+    <path d="M-40 770c280-220 470-120 660 20s420 190 620 60 300-160 460-90"/>
+    <path d="M-40 810c280-220 470-120 660 20s420 190 620 60 300-160 460-90"/>
+  </g>
+  <path d="M1280 -80c-120 160-60 300 80 390s250 80 300 220" fill="none" stroke="#9FD9C0" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M1330 -80c-120 160-60 300 80 390s250 80 300 220" fill="none" stroke="#9FD9C0" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M1380 -80c-120 160-60 300 80 390s250 80 300 220" fill="none" stroke="#9FD9C0" stroke-opacity=".25" stroke-width="1.5"/>
+</svg>

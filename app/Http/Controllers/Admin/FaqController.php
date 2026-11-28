@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Faq;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+
+class FaqController extends Controller
+{
+    public function index(): View
+    {
+        return view('admin.faqs.index', [
+            'faqs' => Faq::orderBy('category')->orderBy('sort_order')->paginate(20),
+        ]);
+    }
+
+    public function create(): View
+    {
+        return view('admin.faqs.form', [
+            'faq' => new Faq(['is_active' => true, 'category' => 'General', 'sort_order' => (Faq::max('sort_order') ?? 0) + 1]),
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        Faq::create($this->validated($request));
+
+        return redirect()->route('admin.faqs.index')->with('status', 'FAQ created.');
+    }
+
+    public function edit(Faq $faq): View
+    {
+        return view('admin.faqs.form', compact('faq'));
+    }
+
+    public function update(Request $request, Faq $faq): RedirectResponse
+    {
+        $faq->update($this->validated($request));
+
+        return redirect()->route('admin.faqs.index')->with('status', 'FAQ updated.');
+    }
+
+    public function destroy(Faq $faq): RedirectResponse
+    {
+        $faq->delete();
+
+        return redirect()->route('admin.faqs.index')->with('status', 'FAQ deleted.');
+    }
+
+    private function validated(Request $request): array
+    {
+        $data = $request->validate([
+            'question' => ['required', 'string', 'max:255'],
+            'answer' => ['required', 'string', 'max:4000'],
+            'category' => ['required', 'string', 'max:60'],
+            'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $data['sort_order'] = $data['sort_order'] ?? 0;
+        $data['is_active'] = $request->boolean('is_active');
+
+        return $data;
+    }
+}
