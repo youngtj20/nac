@@ -35,10 +35,14 @@ class StorageDiagnose extends Command
             ['Public disk URL', $diskUrl],
             ['Public disk URL is clean', $urlClean ? 'yes' : 'NO — duplicate slash'],
             ['Storage root', $root],
+            ['Storage root realpath', $rootReal ?: 'unresolved'],
             ['Storage root exists', file_exists($root) ? 'yes' : 'NO'],
             ['Storage root writable', $rootWritable ? 'yes' : 'NO'],
             ['Public storage link', $link],
             ['Public link exists', file_exists($link) ? 'yes' : 'NO'],
+            ['Public link is a symlink', is_link($link) ? 'yes' : 'NO'],
+            ['Raw link target', is_link($link) ? (readlink($link) ?: 'unreadable') : 'not a symlink'],
+            ['Public link realpath', $linkReal ?: 'unresolved'],
             ['Public link resolves to storage root', $linkOk ? 'yes' : 'NO'],
             ['Upload max filesize', $uploadMax],
             ['Post max size', $postMax],
@@ -71,7 +75,20 @@ class StorageDiagnose extends Command
         if (! $rootWritable || ! $linkOk || ! $writeOk || ! $urlClean) {
             $this->newLine();
             $this->error('Storage is not fully healthy. Fix the failed checks above before uploading images.');
-            $this->line('Typical fix: php artisan storage:link, then correct storage ownership/permissions.');
+
+            if (! $linkOk) {
+                if (file_exists($link) && ! is_link($link)) {
+                    $this->warn('public/storage is a real directory, not a symbolic link.');
+                    $this->line('Move it aside, create the link, then copy its contents into storage/app/public:');
+                    $this->line('  mv public/storage public/storage-backup');
+                    $this->line('  php artisan storage:link');
+                    $this->line('  cp -an public/storage-backup/. storage/app/public/');
+                } else {
+                    $this->warn('public/storage is not serving storage/app/public. Recreate it with: php artisan storage:link --force');
+                    $this->line('If the link already exists and --force is unsupported, remove the symlink first: unlink public/storage');
+                }
+            }
+
             $this->line('If APP_URL has a trailing slash, set APP_URL without it and run php artisan config:clear && php artisan config:cache.');
 
             return self::FAILURE;
