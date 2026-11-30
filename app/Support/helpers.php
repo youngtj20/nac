@@ -83,10 +83,10 @@ if (! function_exists('media_url')) {
         }
 
         if (file_exists(public_path($path))) {
-            return asset($path);
+            return preg_replace('#(?<!:)//+#', '/', asset($path));
         }
 
-        return Storage::disk('public')->url($path);
+        return preg_replace('#(?<!:)//+#', '/', Storage::disk('public')->url($path));
     }
 }
 
