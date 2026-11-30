@@ -152,6 +152,34 @@ Remove the demo credentials panel from `resources/views/admin/auth/login.blade.p
 
 Uploads are stored on the `public` disk. Run `php artisan storage:link` after deployment.
 
+### Production image uploads
+
+If an image uploads but returns 404, or appears not to save, run the storage check on production:
+
+```bash
+php artisan storage:diagnose
+```
+
+It checks `APP_URL`, the public disk URL, `storage/app/public`, write permissions, `public/storage`, the upload limits and a live write test.
+
+Common fixes:
+
+```bash
+# APP_URL must not end with a slash
+APP_URL=https://your-domain.example
+
+php artisan config:clear
+php artisan cache:clear
+
+php artisan storage:link
+chown -R www-data:www-data storage bootstrap/cache
+chmod -R 775 storage bootstrap/cache
+
+php artisan config:cache
+```
+
+Also ensure the web server follows symlinks (`FollowSymLinks` on Apache; do not enable `disable_symlinks` on Nginx) and that `storage/app/public` is on persistent storage if deployments use containers or release directories.
+
 ## National coverage map
 
 - `public/images/nigeria-states-map.svg` is generated from the geoBoundaries **NGA ADM1** boundary dataset (GRID3, CC BY 4.0), simplified for web use.

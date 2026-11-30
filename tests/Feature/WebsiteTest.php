@@ -7,6 +7,7 @@ use App\Models\Post;
 use App\Models\State;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class WebsiteTest extends TestCase
@@ -88,6 +89,17 @@ class WebsiteTest extends TestCase
     {
         $this->get('/sitemap.xml')->assertOk()->assertSee('<urlset', false);
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:');
+    }
+
+    public function test_media_urls_do_not_contain_duplicate_slashes(): void
+    {
+        config(['filesystems.disks.public.url' => 'https://nac.example//storage']);
+        Storage::forgetDisk('public');
+
+        $this->assertSame(
+            'https://nac.example/storage/pages/example.jpg',
+            media_url('pages/example.jpg')
+        );
     }
 
     public function test_admin_area_requires_authentication(): void

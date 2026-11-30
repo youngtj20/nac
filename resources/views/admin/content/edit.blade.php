@@ -17,6 +17,40 @@
         </div>
     @endif
 
+    @php
+        $storageRoot = storage_path('app/public');
+        $storageLink = public_path('storage');
+        $storageRootReal = realpath($storageRoot);
+        $storageLinkReal = realpath($storageLink);
+        $diskUrl = (string) config('filesystems.disks.public.url');
+        $diskUrlCheck = preg_replace('#^https?://#i', '', $diskUrl) ?? '';
+        $storageIssues = [];
+
+        if (! is_writable($storageRoot)) {
+            $storageIssues[] = 'The storage/app/public folder is not writable by the web server.';
+        }
+
+        if (! file_exists($storageLink) || $storageRootReal === false || $storageLinkReal !== $storageRootReal) {
+            $storageIssues[] = 'public/storage is missing or does not point to storage/app/public. Run php artisan storage:link.';
+        }
+
+        if (str_contains($diskUrlCheck, '//')) {
+            $storageIssues[] = 'The public storage URL contains a duplicate slash. Check APP_URL and clear the config cache.';
+        }
+    @endphp
+
+    @if ($storageIssues !== [])
+        <div class="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-[12.5px] text-amber-900">
+            <p class="font-semibold">Image storage needs attention</p>
+            <ul class="mt-1 list-disc space-y-0.5 pl-4">
+                @foreach ($storageIssues as $issue)
+                    <li>{{ $issue }}</li>
+                @endforeach
+            </ul>
+            <p class="mt-2 text-[11.5px] text-amber-800">Run <code class="rounded bg-white/60 px-1 py-0.5">php artisan storage:diagnose</code> on the server for a full check.</p>
+        </div>
+    @endif
+
     <form action="{{ route('admin.content.update') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')

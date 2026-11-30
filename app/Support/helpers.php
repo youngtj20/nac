@@ -2,9 +2,11 @@
 
 use App\Models\Setting;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 if (! function_exists('settings')) {
     function settings(): array
@@ -173,9 +175,40 @@ if (! function_exists('upload_media')) {
             return $oldPath;
         }
 
-        $newPath = $file->store($folder, 'public');
+        if (! $file->isValid()) {
+            throw ValidationException::withMessages([
+                'upload' => 'The selected file could not be uploaded. Please try again.',
+            ]);
+        }
 
-        if ($oldPath && ! Str::startsWith($oldPath, ['http://', 'https://', '/'])) {
+        $root = (string) config('filesystems.disks.public.root');
+        $link = public_path('storage');
+
+        try {
+            $newPath = $file->store(trim($folder, '/'), 'public');
+
+            if (! $newPath || ! Storage::disk('public')->exists($newPath)) {
+                throw new RuntimeException('The public disk did not confirm the stored file.');
+            }
+        } catch (Throwable $exception) {
+            Log::error('Media upload failed.', [
+                'folder' => $folder,
+                'disk_root' => $root,
+                'disk_root_writable' => is_writable($root),
+                'public_storage_link' => $link,
+                'public_storage_link_exists' => file_exists($link),
+                'app_url' => config('app.url'),
+                'error' => $exception->getMessage(),
+            ]);
+
+            throw ValidationException::withMessages([
+                'upload' => 'The image could not be saved on the server. Check storage permissions and the public storage link, then try again.',
+            ]);
+        }
+
+        $oldPathIsLocal = $oldPath && ! Str::startsWith($oldPath, ['http://', 'https://', '/']);
+
+        if ($oldPathIsLocal && $oldPath !== $newPath) {
             Storage::disk('public')->delete($oldPath);
         }
 
