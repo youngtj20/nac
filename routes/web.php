@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FocusAreaController;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\NavigationController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProfileController;
@@ -77,6 +78,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('content', [ContentController::class, 'edit'])->name('content.edit');
         Route::put('content', [ContentController::class, 'update'])->name('content.update');
+
+        Route::get('navigation', [NavigationController::class, 'index'])->name('navigation.index');
+        Route::get('navigation/create', [NavigationController::class, 'create'])->name('navigation.create');
+        Route::post('navigation', [NavigationController::class, 'store'])->name('navigation.store');
+        Route::get('navigation/{navigation}/edit', [NavigationController::class, 'edit'])->name('navigation.edit');
+        Route::put('navigation/{navigation}', [NavigationController::class, 'update'])->name('navigation.update');
+        Route::delete('navigation/{navigation}', [NavigationController::class, 'destroy'])->name('navigation.destroy');
 
         Route::resource('posts', PostController::class)->except('show');
         Route::resource('categories', CategoryController::class)->except('show');

@@ -40,110 +40,23 @@
         </a>
 
         <nav class="hidden items-center xl:flex" aria-label="Primary">
-            <div class="nav-item relative">
-                <button type="button" class="nav-link {{ (is_active_route('leadership.index') || ($slug && in_array($slug, ['about', 'governance', 'stakeholders', 'capacity-building']))) ? 'is-active' : '' }}" aria-haspopup="true">
-                    About
-                    <x-icon name="chevron-down" class="h-3 w-3 text-ink/35" />
-                </button>
-                <div class="nav-dropdown w-72">
-                    <a href="{{ route('page.show', 'about') }}">Overview of the Council</a>
-                    <a href="{{ route('page.show', 'about') }}#vision">Vision and mission</a>
-                    <a href="{{ route('page.show', 'about') }}#history">History and background</a>
-                    <a href="{{ route('leadership.index') }}">Leadership</a>
-                    <a href="{{ route('page.show', 'about') }}#members">Council members</a>
-                    <a href="{{ route('page.show', 'about') }}#secretariat">Secretariat</a>
-                    <a href="{{ route('page.show', 'governance') }}">Governance structure</a>
-                </div>
-            </div>
-
-            <div class="nav-item relative">
-                <button type="button" class="nav-link {{ $slug === 'mandate' ? 'is-active' : '' }}" aria-haspopup="true">
-                    Mandate
-                    <x-icon name="chevron-down" class="h-3 w-3 text-ink/35" />
-                </button>
-                <div class="nav-dropdown w-72">
-                    <a href="{{ route('page.show', 'mandate') }}">Functions of the Council</a>
-                    <a href="{{ route('page.show', 'mandate') }}#policy">Policy framework</a>
-                    <a href="{{ route('page.show', 'mandate') }}#legal">Legal and institutional framework</a>
-                </div>
-            </div>
-
-            <div class="nav-item relative">
-                <button type="button" class="nav-link {{ is_active_route('programmes.*') ? 'is-active' : '' }}" aria-haspopup="true">
-                    Programmes
-                    <x-icon name="chevron-down" class="h-3 w-3 text-ink/35" />
-                </button>
-                <div class="nav-dropdown w-[380px]">
-                    <a href="{{ route('programmes.index') }}" class="flex items-center justify-between border-b border-line pb-2.5 font-semibold text-brand-800">
-                        All programmes
-                        <x-icon name="arrow-right" class="h-4 w-4" />
-                    </a>
-                    @foreach ($navProgrammes->take(6) as $programme)
-                        <a href="{{ route('programmes.show', $programme) }}" class="mt-0.5">{{ $programme->title }}</a>
-                    @endforeach
-                </div>
-            </div>
-
-            <div class="nav-item relative">
-                <button type="button" class="nav-link {{ ($slug && in_array($slug, ['national-addressing-system', 'digital-addressing', 'address-standards'])) ? 'is-active' : '' }}" aria-haspopup="true" title="National Addressing System">
-                    Addressing
-                    <x-icon name="chevron-down" class="h-3 w-3 text-ink/35" />
-                </button>
-                <div class="nav-dropdown w-[330px]">
-                    <a href="{{ route('page.show', 'national-addressing-system') }}">Understanding the system</a>
-                    <a href="{{ route('page.show', 'address-standards') }}">Addressing standards</a>
-                    <a href="{{ route('page.show', 'address-standards') }}#street-naming">Street naming</a>
-                    <a href="{{ route('page.show', 'address-standards') }}#property-numbering">Property numbering</a>
-                    <a href="{{ route('page.show', 'address-standards') }}#postcodes">Postcodes</a>
-                    <a href="{{ route('page.show', 'digital-addressing') }}">GIS and digital addressing</a>
-                    <a href="{{ route('page.show', 'digital-addressing') }}#database">National Addressing Database</a>
-                </div>
-            </div>
-
-            <div class="nav-item relative">
-                <button type="button" class="nav-link {{ is_active_route('states.*') ? 'is-active' : '' }}" aria-haspopup="true">
-                    States &amp; LGAs
-                    <x-icon name="chevron-down" class="h-3 w-3 text-ink/35" />
-                </button>
-                <div class="nav-dropdown w-[300px]">
-                    <a href="{{ route('states.index') }}">National coverage</a>
-                    <a href="{{ route('states.index') }}#committees">State addressing committees</a>
-                    <a href="{{ route('states.index') }}#lga">Local government implementation</a>
-                    <a href="{{ route('states.index') }}#progress">Implementation progress</a>
-                </div>
-            </div>
-
-            <div class="nav-item relative">
-                <button type="button" class="nav-link {{ is_active_route('publications.*', 'faqs.*') ? 'is-active' : '' }}" aria-haspopup="true">
-                    Resources
-                    <x-icon name="chevron-down" class="h-3 w-3 text-ink/35" />
-                </button>
-                <div class="nav-dropdown w-[300px]">
-                    <a href="{{ route('publications.index') }}">Publications library</a>
-                    <a href="{{ route('page.show', 'address-standards') }}">Standards and guidelines</a>
-                    <a href="{{ route('publications.index', ['category' => 'Reports']) }}">Reports</a>
-                    <a href="{{ route('faqs.index') }}">Frequently asked questions</a>
-                    <a href="{{ route('address.lookup') }}">Address verification</a>
-                    <a href="{{ route('page.show', 'capacity-building') }}">Learning materials</a>
-                </div>
-            </div>
-
-            <div class="nav-item relative">
-                <button type="button" class="nav-link {{ is_active_route('news.*', 'gallery.*') ? 'is-active' : '' }}" aria-haspopup="true">
-                    News
-                    <x-icon name="chevron-down" class="h-3 w-3 text-ink/35" />
-                </button>
-                <div class="nav-dropdown w-[310px]">
-                    <a href="{{ route('news.index') }}">Latest news</a>
-                    <a href="{{ route('news.index', ['category' => 'state-implementation']) }}">State implementation updates</a>
-                    <a href="{{ route('news.index', ['category' => 'press-releases']) }}">Press releases</a>
-                    <a href="{{ route('news.index', ['category' => 'events']) }}">Events and conferences</a>
-                    <a href="{{ route('news.index', ['category' => 'speeches']) }}">Speeches and statements</a>
-                    <a href="{{ route('gallery.index') }}">Photo gallery</a>
-                </div>
-            </div>
-
-            <a href="{{ route('contact.show') }}" class="nav-link {{ is_active_route('contact.*') ? 'is-active' : '' }}">Contact</a>
+            @foreach (menu_items('primary') as $item)
+                @if ($item->children->isNotEmpty())
+                    <div class="nav-item relative">
+                        <button type="button" class="nav-link {{ $item->isActive() ? 'is-active' : '' }}" aria-haspopup="true">
+                            {{ $item->label }}
+                            <x-icon name="chevron-down" class="h-3 w-3 text-ink/35" />
+                        </button>
+                        <div class="nav-dropdown max-h-[72vh] w-[340px] overflow-y-auto {{ $loop->remaining < 2 ? 'left-auto right-0' : '' }}">
+                            @foreach ($item->children as $child)
+                                <a href="{{ menu_url($child) }}" @if ($child->target === '_blank') target="_blank" rel="noopener" @endif>{{ $child->label }}</a>
+                            @endforeach
+                        </div>
+                    </div>
+                @else
+                    <a href="{{ menu_url($item) }}" class="nav-link {{ $item->isActive() ? 'is-active' : '' }}" @if ($item->target === '_blank') target="_blank" rel="noopener" @endif>{{ $item->label }}</a>
+                @endif
+            @endforeach
         </nav>
 
         <div class="flex items-center gap-2">
@@ -175,97 +88,23 @@
     </div>
     <div class="h-[calc(100vh-80px)] overflow-y-auto px-5 py-5">
         <a href="{{ route('home') }}" class="block border-b border-line py-3.5 text-[16px] font-bold text-ink">Home</a>
-        <details class="group border-b border-line py-1.5">
-            <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold text-ink">
-                About the Council
-                <x-icon name="chevron-down" class="h-4 w-4 text-ink/40 transition group-open:rotate-180" />
-            </summary>
-            <div class="space-y-0.5 pb-3 pl-1">
-                <a href="{{ route('page.show', 'about') }}" class="block py-2 text-[15px] text-ink/65">Overview</a>
-                <a href="{{ route('page.show', 'about') }}#vision" class="block py-2 text-[15px] text-ink/65">Vision and mission</a>
-                <a href="{{ route('page.show', 'about') }}#history" class="block py-2 text-[15px] text-ink/65">History</a>
-                <a href="{{ route('leadership.index') }}" class="block py-2 text-[15px] text-ink/65">Leadership</a>
-                <a href="{{ route('page.show', 'about') }}#members" class="block py-2 text-[15px] text-ink/65">Council members</a>
-                <a href="{{ route('page.show', 'about') }}#secretariat" class="block py-2 text-[15px] text-ink/65">Secretariat</a>
-                <a href="{{ route('page.show', 'governance') }}" class="block py-2 text-[15px] text-ink/65">Governance</a>
-            </div>
-        </details>
-        <details class="group border-b border-line py-1.5">
-            <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold text-ink">
-                Our Mandate
-                <x-icon name="chevron-down" class="h-4 w-4 text-ink/40 transition group-open:rotate-180" />
-            </summary>
-            <div class="space-y-0.5 pb-3 pl-1">
-                <a href="{{ route('page.show', 'mandate') }}" class="block py-2 text-[15px] text-ink/65">Functions</a>
-                <a href="{{ route('page.show', 'mandate') }}#policy" class="block py-2 text-[15px] text-ink/65">Policy framework</a>
-                <a href="{{ route('page.show', 'mandate') }}#legal" class="block py-2 text-[15px] text-ink/65">Legal and institutional framework</a>
-            </div>
-        </details>
-        <details class="group border-b border-line py-1.5">
-            <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold text-ink">
-                Programmes
-                <x-icon name="chevron-down" class="h-4 w-4 text-ink/40 transition group-open:rotate-180" />
-            </summary>
-            <div class="space-y-0.5 pb-3 pl-1">
-                <a href="{{ route('programmes.index') }}" class="block py-2 text-[15px] font-semibold text-brand-800">All programmes</a>
-                @foreach ($navProgrammes as $programme)
-                    <a href="{{ route('programmes.show', $programme) }}" class="block py-2 text-[15px] text-ink/65">{{ $programme->title }}</a>
-                @endforeach
-            </div>
-        </details>
-        <details class="group border-b border-line py-1.5">
-            <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold text-ink">
-                National Addressing System
-                <x-icon name="chevron-down" class="h-4 w-4 text-ink/40 transition group-open:rotate-180" />
-            </summary>
-            <div class="space-y-0.5 pb-3 pl-1">
-                <a href="{{ route('page.show', 'national-addressing-system') }}" class="block py-2 text-[15px] text-ink/65">Understanding the system</a>
-                <a href="{{ route('page.show', 'address-standards') }}" class="block py-2 text-[15px] text-ink/65">Addressing standards</a>
-                <a href="{{ route('page.show', 'address-standards') }}#street-naming" class="block py-2 text-[15px] text-ink/65">Street naming</a>
-                <a href="{{ route('page.show', 'address-standards') }}#property-numbering" class="block py-2 text-[15px] text-ink/65">Property numbering</a>
-                <a href="{{ route('page.show', 'address-standards') }}#postcodes" class="block py-2 text-[15px] text-ink/65">Postcodes</a>
-                <a href="{{ route('page.show', 'digital-addressing') }}" class="block py-2 text-[15px] text-ink/65">GIS and digital addressing</a>
-                <a href="{{ route('page.show', 'digital-addressing') }}#database" class="block py-2 text-[15px] text-ink/65">National Addressing Database</a>
-            </div>
-        </details>
-        <details class="group border-b border-line py-1.5">
-            <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold text-ink">
-                States &amp; LGAs
-                <x-icon name="chevron-down" class="h-4 w-4 text-ink/40 transition group-open:rotate-180" />
-            </summary>
-            <div class="space-y-0.5 pb-3 pl-1">
-                <a href="{{ route('states.index') }}" class="block py-2 text-[15px] text-ink/65">National coverage</a>
-                <a href="{{ route('states.index') }}#committees" class="block py-2 text-[15px] text-ink/65">State committees</a>
-                <a href="{{ route('states.index') }}#lga" class="block py-2 text-[15px] text-ink/65">LGA implementation</a>
-            </div>
-        </details>
-        <details class="group border-b border-line py-1.5">
-            <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold text-ink">
-                Resources
-                <x-icon name="chevron-down" class="h-4 w-4 text-ink/40 transition group-open:rotate-180" />
-            </summary>
-            <div class="space-y-0.5 pb-3 pl-1">
-                <a href="{{ route('publications.index') }}" class="block py-2 text-[15px] text-ink/65">Publications library</a>
-                <a href="{{ route('faqs.index') }}" class="block py-2 text-[15px] text-ink/65">FAQs</a>
-                <a href="{{ route('page.show', 'capacity-building') }}" class="block py-2 text-[15px] text-ink/65">Learning materials</a>
-                <a href="{{ route('address.lookup') }}" class="block py-2 text-[15px] text-ink/65">Address verification</a>
-            </div>
-        </details>
-        <details class="group border-b border-line py-1.5">
-            <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold text-ink">
-                News &amp; Media
-                <x-icon name="chevron-down" class="h-4 w-4 text-ink/40 transition group-open:rotate-180" />
-            </summary>
-            <div class="space-y-0.5 pb-3 pl-1">
-                <a href="{{ route('news.index') }}" class="block py-2 text-[15px] text-ink/65">Latest news</a>
-                <a href="{{ route('news.index', ['category' => 'state-implementation']) }}" class="block py-2 text-[15px] text-ink/65">State implementation updates</a>
-                <a href="{{ route('news.index', ['category' => 'press-releases']) }}" class="block py-2 text-[15px] text-ink/65">Press releases</a>
-                <a href="{{ route('news.index', ['category' => 'events']) }}" class="block py-2 text-[15px] text-ink/65">Events</a>
-                <a href="{{ route('news.index', ['category' => 'speeches']) }}" class="block py-2 text-[15px] text-ink/65">Speeches and statements</a>
-                <a href="{{ route('gallery.index') }}" class="block py-2 text-[15px] text-ink/65">Photo gallery</a>
-            </div>
-        </details>
-        <a href="{{ route('contact.show') }}" class="block border-b border-line py-3.5 text-[16px] font-bold text-ink">Contact</a>
+        @foreach (menu_items('primary') as $item)
+            @if ($item->children->isNotEmpty())
+                <details class="group border-b border-line py-1.5">
+                    <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold {{ $item->isActive() ? 'text-brand-800' : 'text-ink' }}">
+                        {{ $item->mobile_label ?: $item->label }}
+                        <x-icon name="chevron-down" class="h-4 w-4 text-ink/40 transition group-open:rotate-180" />
+                    </summary>
+                    <div class="space-y-0.5 pb-3 pl-1">
+                        @foreach ($item->children as $child)
+                            <a href="{{ menu_url($child) }}" class="block py-2 text-[15px] {{ $child->isActive() ? 'font-semibold text-brand-800' : 'text-ink/65' }}" @if ($child->target === '_blank') target="_blank" rel="noopener" @endif>{{ $child->label }}</a>
+                        @endforeach
+                    </div>
+                </details>
+            @else
+                <a href="{{ menu_url($item) }}" class="block border-b border-line py-3.5 text-[16px] font-bold {{ $item->isActive() ? 'text-brand-800' : 'text-ink' }}" @if ($item->target === '_blank') target="_blank" rel="noopener" @endif>{{ $item->mobile_label ?: $item->label }}</a>
+            @endif
+        @endforeach
 
         <div class="mt-6 grid gap-2.5">
             <a href="{{ route('address.lookup') }}" class="btn-primary w-full">

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AddressCode;
+use App\Models\MenuItem;
 use App\Models\Post;
 use App\Models\State;
 use App\Models\User;
@@ -100,6 +101,48 @@ class WebsiteTest extends TestCase
             'https://nac.example/storage/pages/example.jpg',
             media_url('pages/example.jpg')
         );
+    }
+
+    public function test_admin_can_manage_primary_navigation(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+
+        $this->actingAs($admin)->get('/admin/navigation')
+            ->assertOk()
+            ->assertSee('Primary navigation')
+            ->assertSee('Add menu item');
+
+        $this->actingAs($admin)->post(route('admin.navigation.store'), [
+            'label' => 'Test navigation link',
+            'url' => '/contact',
+            'target' => '_self',
+            'sort_order' => 99,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.navigation.index'));
+
+        $item = MenuItem::where('label', 'Test navigation link')->firstOrFail();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Test navigation link');
+
+        $this->actingAs($admin)->put(route('admin.navigation.update', $item), [
+            'label' => 'Updated navigation link',
+            'url' => '/about',
+            'target' => '_self',
+            'sort_order' => 99,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.navigation.index'));
+
+        $this->assertDatabaseHas('menu_items', [
+            'id' => $item->id,
+            'label' => 'Updated navigation link',
+        ]);
+
+        $this->actingAs($admin)->delete(route('admin.navigation.destroy', $item))
+            ->assertRedirect(route('admin.navigation.index'));
+
+        $this->assertDatabaseMissing('menu_items', ['id' => $item->id]);
     }
 
     public function test_admin_area_requires_authentication(): void

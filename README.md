@@ -54,6 +54,7 @@ The information architecture and copy follow the attached **Website Structure Pr
 - Newsletter subscribers.
 - Site settings including the announcement bar, contact details, homepage statistics, social links and newsletter copy.
 - **Site content** editor covering public headings, descriptions, buttons, labels and page/section images — including the homepage, page headers, contact copy and address-verification copy.
+- **Navigation** editor for the primary header menu and dropdown submenus, including optional mobile labels, ordering and visibility.
 - **Administrator** and **Editor** roles. Editors manage content; only administrators can change settings or manage users.
 - Profile and password management.
 
@@ -148,6 +149,7 @@ Remove the demo credentials panel from `resources/views/admin/auth/login.blade.p
 | Subscribers | Newsletter audience. |
 | Settings | Site identity, contact details, announcement bar, homepage statistics and social links. |
 | Site content | All public section headings, descriptions, calls to action, contact copy, page-header content and images. |
+| Navigation | Primary header menu and dropdown submenu items, links, ordering and visibility. |
 | Users | Administrator and editor accounts. |
 
 Uploads are stored on the `public` disk. Run `php artisan storage:link` after deployment.
@@ -223,6 +225,7 @@ Coverage includes the homepage, news articles, address lookup, contact submissio
 
 ## Production checklist
 
+- Run `php artisan migrate --force` to create the navigation tables and seed the current menu structure.
 - Set `APP_ENV=production`, `APP_DEBUG=false` and the correct `APP_URL`.
 - Change both demo passwords and remove the demo credentials panel.
 - Confirm current institutional arrangements, names and appointments with the Secretariat before publishing.

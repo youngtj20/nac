@@ -24,6 +24,7 @@
             ],
             'Content' => [
                 ['Site content', 'admin.content.edit', 'edit', 'admin.content.*'],
+                ['Navigation', 'admin.navigation.index', 'menu', 'admin.navigation.*'],
                 ['News & articles', 'admin.posts.index', 'newspaper', 'admin.posts.*'],
                 ['Categories', 'admin.categories.index', 'tag', 'admin.categories.*'],
                 ['Pages', 'admin.pages.index', 'file-check', 'admin.pages.*'],

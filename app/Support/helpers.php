@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Menu;
+use App\Models\MenuItem;
 use App\Models\Setting;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
@@ -70,6 +72,45 @@ if (! function_exists('content_lines')) {
         $value = content($key, implode("\n", $fallback));
 
         return array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $value) ?: [])));
+    }
+}
+
+if (! function_exists('menu_items')) {
+    function menu_items(string $location = 'primary'): \Illuminate\Support\Collection
+    {
+        try {
+            if (! Schema::hasTable('menus')) {
+                return collect();
+            }
+
+            $menu = Menu::query()
+                ->where('location', $location)
+                ->with(['topItems.children' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')])
+                ->first();
+
+            return $menu?->topItems
+                ->where('is_active', true)
+                ->values() ?? collect();
+        } catch (Throwable $exception) {
+            return collect();
+        }
+    }
+}
+
+if (! function_exists('menu_url')) {
+    function menu_url(MenuItem $item): string
+    {
+        $url = trim((string) $item->url);
+
+        if ($url === '' || $url === '#') {
+            return '#';
+        }
+
+        if (preg_match('#^(https?://|mailto:|tel:)#i', $url)) {
+            return $url;
+        }
+
+        return url($url);
     }
 }
 
