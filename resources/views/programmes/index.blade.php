@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Programmes')
-@section('meta_description', 'Explore the six programme areas through which the National Addressing Council is delivering Nigeria\'s National Addressing System.')
+@section('title', content('seo.programmes.title'))
+@section('meta_description', content('seo.programmes.description'))
 
 @section('content')
     <x-ui.page-hero
@@ -31,7 +31,7 @@
                             </h2>
                             <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink/55">{{ excerpt_text($programme->summary, 190) }}</p>
                             <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-700">
-                                Explore programme
+                                {{ content('programmes.explore_label') }}
                                 <x-icon name="arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                             </span>
                         </div>
@@ -47,9 +47,9 @@
 
             <div class="mt-12 grid gap-5 md:grid-cols-3">
                 @foreach ([
-                    ['01', 'Set the standards', 'We publish the rules for street naming, property numbering and address data so that every institution works from the same foundation.', 'book'],
-                    ['02', 'Build the register', 'We work with states and local governments to capture, validate and maintain records for every street and property.', 'database'],
-                    ['03', 'Verify and connect', 'We provide a secure verification service that allows institutions to confirm addresses with confidence.', 'check-badge'],
+                    ['01', content('programmes.approach_card_one_title'), content('programmes.approach_card_one_text'), 'book'],
+                    ['02', content('programmes.approach_card_two_title'), content('programmes.approach_card_two_text'), 'database'],
+                    ['03', content('programmes.approach_card_three_title'), content('programmes.approach_card_three_text'), 'check-badge'],
                 ] as [$number, $title, $text, $icon])
                     <div class="rounded-2xl border border-line bg-white p-7">
                         <div class="flex items-center justify-between">

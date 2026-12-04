@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'News & Media')
-@section('meta_description', 'Council news, national addressing programme updates, state implementation, press releases, events and stakeholder engagements.')
+@section('title', content('seo.news.title'))
+@section('meta_description', content('seo.news.description'))
 
 @section('content')
     <x-ui.page-hero

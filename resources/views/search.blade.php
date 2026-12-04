@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Search')
-@section('meta_description', 'Search the National Addressing Council website for news, programmes, pages and publications.')
+@section('title', content('seo.search.title'))
+@section('meta_description', content('seo.search.description'))
 
 @section('content')
     <x-ui.page-hero

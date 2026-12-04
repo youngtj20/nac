@@ -11,9 +11,9 @@
                     <span class="h-full w-1/3 bg-white"></span>
                     <span class="h-full w-1/3 bg-[#008751]"></span>
                 </span>
-                <span class="hidden shrink-0 text-[13px] font-semibold uppercase tracking-[0.07em] text-white/85 sm:inline">Federal Republic of Nigeria</span>
+                <span class="hidden shrink-0 text-[13px] font-semibold uppercase tracking-[0.07em] text-white/85 sm:inline">{{ content('global.announcement_federal') }}</span>
                 <span class="hidden h-3 w-px shrink-0 bg-white/20 sm:block"></span>
-                <span class="hidden truncate text-[13px] text-white/55 xl:block">Official website of the National Addressing Council</span>
+                <span class="hidden truncate text-[13px] text-white/55 xl:block">{{ content('global.announcement_official') }}</span>
             </div>
             <div class="flex min-w-0 items-center gap-2.5">
                 <a href="{{ url(setting('announcement_url', '/resources/publications')) }}" class="announcement-link min-w-0">
@@ -109,11 +109,11 @@
         <div class="mt-6 grid gap-2.5">
             <a href="{{ route('address.lookup') }}" class="btn-primary w-full">
                 <x-icon name="map-pin" class="h-4 w-4 text-mint-300" />
-                Address verification
+                {{ content('global.mobile_verify_label') }}
             </a>
             <a href="{{ route('publications.index') }}" class="btn-outline w-full">
                 <x-icon name="download" class="h-4 w-4" />
-                Publications library
+                {{ content('global.mobile_publications_label') }}
             </a>
         </div>
 

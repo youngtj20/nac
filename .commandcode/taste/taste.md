@@ -7,4 +7,5 @@
 
 ## Content Management
 
-- Expects a fully functional CMS: every public-facing string and image should be editable from the admin, and hard-coded copy/images in views count as a defect to be wired into the CMS rather than left in place. Confidence: 0.85
+- Expects a fully functional CMS: every public-facing string and image should be editable from the admin, and hard-coded copy/images in views count as a defect to be wired into the CMS rather than left in place. Confidence: 0.9
+- Expects site navigation (header menu, dropdown submenus, footer link columns) to be managed from the admin too — hard-coded menus in Blade templates are treated as missing CMS functionality, not as an acceptable default. Confidence: 0.85

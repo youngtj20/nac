@@ -70,45 +70,21 @@
                 @endif
             </div>
 
-            <div class="lg:col-span-2">
-                <h3 class="text-[10px] font-bold uppercase tracking-[0.17em] text-mint-300">About NAC</h3>
-                <ul class="mt-4 space-y-0.5">
-                    <li><a href="{{ route('page.show', 'about') }}" class="footer-link">Overview</a></li>
-                    <li><a href="{{ route('page.show', 'about') }}#vision" class="footer-link">Vision and mission</a></li>
-                    <li><a href="{{ route('page.show', 'about') }}#history" class="footer-link">History</a></li>
-                    <li><a href="{{ route('leadership.index') }}" class="footer-link">Leadership</a></li>
-                    <li><a href="{{ route('page.show', 'about') }}#members" class="footer-link">Council members</a></li>
-                    <li><a href="{{ route('page.show', 'governance') }}" class="footer-link">Governance</a></li>
-                    <li><a href="{{ route('page.show', 'mandate') }}" class="footer-link">Our mandate</a></li>
-                </ul>
-            </div>
+            @foreach (menu_items('footer') as $column)
+                <div class="lg:col-span-2">
+                    <h3 class="text-[10px] font-bold uppercase tracking-[0.17em] text-mint-300">{{ $column->label }}</h3>
+                    <ul class="mt-4 space-y-0.5">
+                        @foreach ($column->children as $link)
+                            <li>
+                                <a href="{{ menu_url($link) }}" class="footer-link" @if ($link->target === '_blank') target="_blank" rel="noopener" @endif>{{ $link->label }}</a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endforeach
 
             <div class="lg:col-span-2">
-                <h3 class="text-[10px] font-bold uppercase tracking-[0.17em] text-mint-300">Programmes</h3>
-                <ul class="mt-4 space-y-0.5">
-                    @foreach ($navProgrammes->take(6) as $programme)
-                        <li><a href="{{ route('programmes.show', $programme) }}" class="footer-link">{{ $programme->title }}</a></li>
-                    @endforeach
-                    <li><a href="{{ route('programmes.index') }}" class="footer-link">All programmes</a></li>
-                </ul>
-            </div>
-
-            <div class="lg:col-span-2">
-                <h3 class="text-[10px] font-bold uppercase tracking-[0.17em] text-mint-300">Resources</h3>
-                <ul class="mt-4 space-y-0.5">
-                    <li><a href="{{ route('publications.index') }}" class="footer-link">Publications</a></li>
-                    <li><a href="{{ route('page.show', 'address-standards') }}" class="footer-link">Standards</a></li>
-                    <li><a href="{{ route('page.show', 'address-standards') }}#address-formats" class="footer-link">Address formats</a></li>
-                    <li><a href="{{ route('page.show', 'digital-addressing') }}" class="footer-link">Digital addressing</a></li>
-                    <li><a href="{{ route('states.index') }}" class="footer-link">States and LGAs</a></li>
-                    <li><a href="{{ route('faqs.index') }}" class="footer-link">FAQs</a></li>
-                    <li><a href="{{ route('page.show', 'stakeholders') }}" class="footer-link">Stakeholder engagement</a></li>
-                    <li><a href="{{ route('page.show', 'capacity-building') }}" class="footer-link">Capacity building</a></li>
-                </ul>
-            </div>
-
-            <div class="lg:col-span-2">
-                <h3 class="text-[10px] font-bold uppercase tracking-[0.17em] text-mint-300">Contact</h3>
+                <h3 class="text-[10px] font-bold uppercase tracking-[0.17em] text-mint-300">{{ content('footer.contact_heading') }}</h3>
                 <ul class="mt-4 space-y-3.5 text-[13.5px] text-white/55">
                     <li class="flex gap-3">
                         <x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-white/30" />
@@ -138,9 +114,9 @@
             <div class="container-x flex flex-col gap-3 py-6 text-[11px] text-white/35 sm:flex-row sm:items-center sm:justify-between">
                 <p>&copy; {{ date('Y') }} {{ content('global.copyright') }}</p>
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                    <a href="{{ route('page.show', 'privacy') }}" class="transition hover:text-mint-300">Privacy policy</a>
-                    <a href="{{ route('page.show', 'terms') }}" class="transition hover:text-mint-300">Terms of use</a>
-                    <a href="{{ route('page.show', 'accessibility') }}" class="transition hover:text-mint-300">Accessibility</a>
+                    <a href="{{ route('page.show', 'privacy') }}" class="transition hover:text-mint-300">{{ content('footer.privacy_label') }}</a>
+                    <a href="{{ route('page.show', 'terms') }}" class="transition hover:text-mint-300">{{ content('footer.terms_label') }}</a>
+                    <a href="{{ route('page.show', 'accessibility') }}" class="transition hover:text-mint-300">{{ content('footer.accessibility_label') }}</a>
                     <span class="hidden text-white/20 sm:inline">|</span>
                     <span>{{ content('global.footer_legal') }}</span>
                 </div>

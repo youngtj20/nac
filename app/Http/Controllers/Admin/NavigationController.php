@@ -14,30 +14,35 @@ class NavigationController extends Controller
 {
     public function index(): View
     {
-        $menu = $this->primaryMenu();
-
         return view('admin.navigation.index', [
-            'menu' => $menu,
-            'items' => $menu->topItems()->with('children')->get(),
+            'menus' => Menu::query()->with(['topItems.children'])->orderBy('id')->get(),
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        $menu = $this->primaryMenu();
+        $menus = Menu::query()->orderBy('id')->get();
+        $menu = $menus->firstWhere('id', (int) $request->query('menu_id')) ?? $menus->first();
+
+        abort_unless($menu, 404);
 
         return view('admin.navigation.form', [
+            'menus' => $menus,
             'menu' => $menu,
-            'item' => new MenuItem(['target' => '_self', 'is_active' => true, 'sort_order' => ($menu->items()->max('sort_order') ?? 0) + 1]),
-            'parents' => $menu->topItems()->get(),
+            'item' => new MenuItem([
+                'menu_id' => $menu->id,
+                'target' => '_self',
+                'is_active' => true,
+                'sort_order' => ($menu->items()->max('sort_order') ?? 0) + 1,
+            ]),
+            'parents' => $this->parents($menu),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
-        $menu = $this->primaryMenu();
         $data = $this->validated($request);
-        $data['menu_id'] = $menu->id;
+        $menu = Menu::findOrFail($data['menu_id']);
         $data['parent_id'] = $this->validParent($menu, $data['parent_id'] ?? null);
 
         MenuItem::create($data);
@@ -47,25 +52,21 @@ class NavigationController extends Controller
 
     public function edit(MenuItem $navigation): View
     {
-        $menu = $this->primaryMenu();
-        abort_unless($navigation->menu_id === $menu->id, 404);
-
         return view('admin.navigation.form', [
-            'menu' => $menu,
+            'menus' => Menu::query()->orderBy('id')->get(),
+            'menu' => $navigation->menu,
             'item' => $navigation,
-            'parents' => $menu->topItems()->whereKeyNot($navigation->id)->get(),
+            'parents' => $this->parents($navigation->menu, $navigation),
         ]);
     }
 
     public function update(Request $request, MenuItem $navigation): RedirectResponse
     {
-        $menu = $this->primaryMenu();
-        abort_unless($navigation->menu_id === $menu->id, 404);
-
         $data = $this->validated($request);
+        $menu = Menu::findOrFail($data['menu_id']);
         $data['parent_id'] = $this->validParent($menu, $data['parent_id'] ?? null, $navigation);
 
-        if ($navigation->children()->exists()) {
+        if ($navigation->children()->exists() && $data['parent_id'] !== null) {
             $data['parent_id'] = null;
         }
 
@@ -76,21 +77,17 @@ class NavigationController extends Controller
 
     public function destroy(MenuItem $navigation): RedirectResponse
     {
-        $menu = $this->primaryMenu();
-        abort_unless($navigation->menu_id === $menu->id, 404);
-
         $navigation->children()->update(['parent_id' => null]);
         $navigation->delete();
 
         return redirect()->route('admin.navigation.index')->with('status', 'Menu item deleted. Its child items were moved to the top level.');
     }
 
-    private function primaryMenu(): Menu
+    private function parents(Menu $menu, ?MenuItem $item = null)
     {
-        return Menu::firstOrCreate(
-            ['location' => 'primary'],
-            ['name' => 'Primary navigation']
-        );
+        return $menu->topItems()
+            ->when($item, fn ($query) => $query->whereKeyNot($item->id))
+            ->get();
     }
 
     private function validParent(Menu $menu, ?int $parentId, ?MenuItem $item = null): ?int
@@ -115,6 +112,7 @@ class NavigationController extends Controller
     private function validated(Request $request): array
     {
         $data = $request->validate([
+            'menu_id' => ['required', 'integer', 'exists:menus,id'],
             'label' => ['required', 'string', 'max:100'],
             'mobile_label' => ['nullable', 'string', 'max:100'],
             'url' => ['nullable', 'string', 'max:255'],

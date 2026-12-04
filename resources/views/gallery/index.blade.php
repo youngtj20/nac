@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Photo Gallery')
-@section('meta_description', 'Photographs from NAC summits, field programmes and stakeholder engagements across Nigeria.')
+@section('title', content('seo.gallery.title'))
+@section('meta_description', content('seo.gallery.description'))
 
 @section('content')
     <x-ui.page-hero

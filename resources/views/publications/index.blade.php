@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Publications and Resources')
-@section('meta_description', 'Download policies, the national addressing standard, guidelines, technical guidance, reports and awareness materials.')
+@section('title', content('seo.publications.title'))
+@section('meta_description', content('seo.publications.description'))
 
 @section('content')
     <x-ui.page-hero

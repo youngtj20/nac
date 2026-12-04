@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Leadership')
-@section('meta_description', 'Meet the leadership and Secretariat of the National Addressing Council.')
+@section('title', content('seo.leadership.title'))
+@section('meta_description', content('seo.leadership.description'))
 
 @section('content')
     <x-ui.page-hero
@@ -26,9 +26,9 @@
                 <div class="lg:col-span-7">
                     <div class="grid gap-3 sm:grid-cols-3">
                         @foreach ([
-                            ['users', 'Governing Council', 'Strategic direction and policy guidance'],
-                            ['network', 'NAS Committee', 'Implementation coordination across institutions'],
-                            ['building', 'Secretariat', 'Administration, reporting and stakeholder support'],
+                            ['users', content('leadership.card_one_title'), content('leadership.card_one_text')],
+                            ['network', content('leadership.card_two_title'), content('leadership.card_two_text')],
+                            ['building', content('leadership.card_three_title'), content('leadership.card_three_text')],
                         ] as [$icon, $title, $text])
                             <div class="rounded-xl border border-line bg-white p-4">
                                 <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-mint-100 text-brand-800"><x-icon :name="$icon" class="h-4 w-4" /></span>

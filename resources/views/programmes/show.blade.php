@@ -29,15 +29,15 @@
                 <div class="mt-12 grid gap-3 sm:grid-cols-2">
                     <a href="{{ route('contact.show') }}" class="flex items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-4 transition hover:border-brand-200 hover:bg-brand-50/50">
                         <span>
-                            <span class="block text-[14px] font-semibold text-brand-950">Talk to the programme team</span>
-                            <span class="mt-1 block text-[12.5px] text-ink/45">Questions, partnerships or support</span>
+                            <span class="block text-[14px] font-semibold text-brand-950">{{ content('programme.sidebar_talk_title') }}</span>
+                            <span class="mt-1 block text-[12.5px] text-ink/45">{{ content('programme.sidebar_talk_text') }}</span>
                         </span>
                         <x-icon name="arrow-up-right" class="h-4 w-4 shrink-0 text-brand-600" />
                     </a>
                     <a href="{{ route('publications.index') }}" class="flex items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-4 transition hover:border-brand-200 hover:bg-brand-50/50">
                         <span>
-                            <span class="block text-[14px] font-semibold text-brand-950">Related publications</span>
-                            <span class="mt-1 block text-[12.5px] text-ink/45">Guidelines, standards and reports</span>
+                            <span class="block text-[14px] font-semibold text-brand-950">{{ content('programme.sidebar_publications_title') }}</span>
+                            <span class="mt-1 block text-[12.5px] text-ink/45">{{ content('programme.sidebar_publications_text') }}</span>
                         </span>
                         <x-icon name="arrow-up-right" class="h-4 w-4 shrink-0 text-brand-600" />
                     </a>
@@ -46,7 +46,7 @@
 
             <aside class="space-y-6 lg:col-span-4">
                 <div class="rounded-2xl border border-line bg-white p-6">
-                        <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600">Other programmes</p>
+                        <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-brand-600">{{ content('programme.sidebar_other_heading') }}</p>
                     <ul class="mt-4 space-y-1">
                         @foreach ($others as $other)
                             <li>
@@ -65,10 +65,10 @@
                     <div class="absolute inset-0 bg-grid opacity-50" aria-hidden="true"></div>
                     <div class="relative">
                         <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-mint-300"><x-icon name="map-pin" class="h-5 w-5" /></span>
-                        <h3 class="mt-4 font-display text-[1.05rem] font-semibold">Verify an address</h3>
-                        <p class="mt-2 text-[14px] leading-relaxed text-white/55">Search the pilot register by digital address reference, street, area or local government.</p>
+                        <h3 class="mt-4 font-display text-[1.05rem] font-semibold">{{ content('programme.sidebar_verify_title') }}</h3>
+                        <p class="mt-2 text-[14px] leading-relaxed text-white/55">{{ content('programme.sidebar_verify_text') }}</p>
                         <a href="{{ route('address.lookup') }}" class="mt-4 inline-flex items-center gap-2 text-[13px] font-semibold text-mint-300">
-                            Open address verification
+                            {{ content('programme.sidebar_verify_cta') }}
                             <x-icon name="arrow-right" class="h-3.5 w-3.5" />
                         </a>
                     </div>

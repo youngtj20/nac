@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AddressCode;
+use App\Models\Menu;
 use App\Models\MenuItem;
 use App\Models\Post;
 use App\Models\State;
@@ -113,6 +114,7 @@ class WebsiteTest extends TestCase
             ->assertSee('Add menu item');
 
         $this->actingAs($admin)->post(route('admin.navigation.store'), [
+            'menu_id' => Menu::where('location', 'primary')->firstOrFail()->id,
             'label' => 'Test navigation link',
             'url' => '/contact',
             'target' => '_self',
@@ -127,6 +129,7 @@ class WebsiteTest extends TestCase
             ->assertSee('Test navigation link');
 
         $this->actingAs($admin)->put(route('admin.navigation.update', $item), [
+            'menu_id' => $item->menu_id,
             'label' => 'Updated navigation link',
             'url' => '/about',
             'target' => '_self',

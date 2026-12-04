@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Address Verification')
-@section('meta_description', 'Search the National Addressing Database pilot by digital address reference, street, area, LGA or state.')
+@section('title', content('seo.address.title'))
+@section('meta_description', content('seo.address.description'))
 
 @section('content')
     <x-ui.page-hero

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Contact the Council')
-@section('meta_description', 'Contact the National Addressing Council for general enquiries, state implementation, technical and GIS matters, partnerships, media, policy and data access.')
+@section('title', content('seo.contact.title'))
+@section('meta_description', content('seo.contact.description'))
 
 @section('content')
     <x-ui.page-hero

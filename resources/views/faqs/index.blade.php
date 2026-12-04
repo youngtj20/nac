@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Frequently Asked Questions')
-@section('meta_description', 'Answers to common questions about the National Addressing System, addressing standards, property addresses, verification and stakeholder roles.')
+@section('title', content('seo.faqs.title'))
+@section('meta_description', content('seo.faqs.description'))
 
 @section('content')
     <x-ui.page-hero

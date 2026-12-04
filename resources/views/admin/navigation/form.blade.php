@@ -19,6 +19,22 @@
                 <div class="admin-card space-y-4 p-5 sm:p-6">
                     <h2 class="font-display text-[14px] font-semibold text-slate-900">Menu item</h2>
 
+                    <div>
+                        <label for="menu_id" class="admin-label">Menu</label>
+                        @if ($item->exists && $item->children()->exists())
+                            <div class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[12px] text-slate-500">
+                                This item has child links and stays in <strong>{{ $menu->name }}</strong>.
+                            </div>
+                            <input type="hidden" name="menu_id" value="{{ $item->menu_id }}">
+                        @else
+                            <select id="menu_id" name="menu_id" class="admin-input">
+                                @foreach ($menus as $menuOption)
+                                    <option value="{{ $menuOption->id }}" @selected((string) old('menu_id', $item->menu_id ?? $menu->id) === (string) $menuOption->id)>{{ $menuOption->name }}</option>
+                                @endforeach
+                            </select>
+                        @endif
+                    </div>
+
                     <x-admin.text-field name="label" label="Label" :value="$item->label" required placeholder="e.g. About the Council" />
                     <x-admin.text-field name="mobile_label" label="Mobile label" :value="$item->mobile_label" placeholder="Optional. Uses the main label when empty." hint="Useful when the desktop label is shorter than the mobile label." />
                     <x-admin.text-field name="url" label="Link URL" :value="$item->url" placeholder="/about or https://example.com" hint="Use a path beginning with / for internal links. Leave blank for a dropdown heading." />
