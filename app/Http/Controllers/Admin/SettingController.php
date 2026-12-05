@@ -17,6 +17,7 @@ class SettingController extends Controller
         'stat_jurisdictions_value', 'stat_jurisdictions_label', 'stat_lga_total_value', 'stat_lga_total_label',
         'stat_programmes_value', 'stat_programmes_label', 'stat_standard_value', 'stat_standard_label',
         'announcement_enabled', 'announcement_text', 'announcement_label', 'announcement_url',
+        'header_verify_enabled',
         'newsletter_text',
     ];
 

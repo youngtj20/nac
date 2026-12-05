@@ -20,6 +20,7 @@ class SitemapController extends Controller
             ['loc' => route('publications.index'), 'priority' => '0.8'],
             ['loc' => route('address.lookup'), 'priority' => '0.8'],
             ['loc' => route('leadership.index'), 'priority' => '0.7'],
+            ['loc' => route('council-members.index'), 'priority' => '0.7'],
             ['loc' => route('gallery.index'), 'priority' => '0.6'],
             ['loc' => route('faqs.index'), 'priority' => '0.6'],
             ['loc' => route('contact.show'), 'priority' => '0.6'],

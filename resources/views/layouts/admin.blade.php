@@ -39,7 +39,7 @@
             'Media & documents' => [
                 ['Publications', 'admin.publications.index', 'document', 'admin.publications.*'],
                 ['Gallery', 'admin.gallery.index', 'image', 'admin.gallery.*'],
-                ['Team', 'admin.team.index', 'users', 'admin.team.*'],
+                ['Members', 'admin.team.index', 'users', 'admin.team.*'],
                 ['Partners', 'admin.partners.index', 'link', 'admin.partners.*'],
                 ['FAQs', 'admin.faqs.index', 'help', 'admin.faqs.*'],
             ],

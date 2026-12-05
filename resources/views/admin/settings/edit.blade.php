@@ -142,6 +142,21 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="admin-card space-y-4 p-5 sm:p-6">
+                    <div>
+                        <h2 class="font-display text-[14px] font-semibold text-slate-900">Header actions</h2>
+                        <p class="mt-0.5 text-[11.5px] text-slate-400">Control the verification shortcut beside the main navigation.</p>
+                    </div>
+                    <div>
+                        <label for="header_verify_enabled" class="admin-label">Show verification button</label>
+                        <select id="header_verify_enabled" name="settings[header_verify_enabled]" class="admin-input">
+                            <option value="1" @selected(old('settings.header_verify_enabled', $values['header_verify_enabled'] ?? '1') === '1')>Enabled</option>
+                            <option value="0" @selected(old('settings.header_verify_enabled', $values['header_verify_enabled'] ?? '1') === '0')>Disabled</option>
+                        </select>
+                        <p class="mt-1 text-[11px] text-slate-400">The button text is editable under Site content → Brand, header and footer.</p>
+                    </div>
+                </div>
             </div>
 
             <aside class="space-y-5">

@@ -14,6 +14,7 @@ class TeamMember extends Model
         'name',
         'position',
         'organisation',
+        'member_group',
         'bio',
         'photo',
         'email',
@@ -29,5 +30,15 @@ class TeamMember extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('is_active', true)->orderBy('sort_order');
+    }
+
+    public function scopeLeadership(Builder $query): Builder
+    {
+        return $query->where('member_group', 'leadership');
+    }
+
+    public function scopeCouncilMembers(Builder $query): Builder
+    {
+        return $query->where('member_group', 'council');
     }
 }

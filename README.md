@@ -26,6 +26,7 @@ The information architecture and copy follow the attached **Website Structure Pr
 - **Institutional navigation** with grouped dropdowns for About, Mandate, Programmes, Addressing System, States & LGAs, Resources, News and Contact, plus Home via the crest and mobile menu and an Address Verification header call to action.
 - **Dismissible announcement bar** for standards, consultations and major publications.
 - **About NAC** with overview, vision, mission, history timeline, leadership, Council composition, Secretariat and institutional notes.
+- **Council members** page with member photographs, positions, representing institutions and biographies, managed from the CMS Members module.
 - **Our Mandate** with functions, policy framework, legal and institutional framework, and governance notes.
 - **National Addressing System** with physical/electronic addressing, postcodes, the National Addressing Database, a delivery-flow diagram, rural/urban addressing and benefits.
 - **Digital addressing** covering the database, GIS, interoperability, address verification and data governance.
@@ -49,6 +50,9 @@ The information architecture and copy follow the attached **Website Structure Pr
 - News articles with a rich-text editor, image uploads, categories, featured flag and scheduling.
 - Categories, pages, programmes, **focus areas**, homepage slides and **state profiles**.
 - Publications with PDF/DOC uploads; gallery, team, partners and FAQs.
+- **Members** module with separate Leadership and Council member groups, profile photos and public pages.
+- Member photos can be manually resized (width, height and quality), cropped to exact dimensions or fitted within them, and re-optimised from the member edit screen. Defaults: **1000 × 1250px**, quality **82**.
+- Council member cards can be switched between **Compact (4 per row)**, **Standard (3 per row)** and **Large (2 per row)** from the Members module.
 - **Digital address register** for the verification pilot.
 - Contact inbox with organisation, enquiry category and read/unread state.
 - Newsletter subscribers.

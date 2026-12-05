@@ -257,6 +257,161 @@ if (! function_exists('upload_media')) {
     }
 }
 
+if (! function_exists('store_optimised_team_photo')) {
+    function store_optimised_team_photo(
+        UploadedFile $file,
+        ?string $oldPath = null,
+        int $maxWidth = 1000,
+        int $maxHeight = 1250,
+        int $quality = 82,
+        bool $crop = false
+    ): ?string {
+        if (! $file->isValid()) {
+            throw ValidationException::withMessages([
+                'photo' => 'The selected photo could not be uploaded. Please try again.',
+            ]);
+        }
+
+        $maxWidth = max(200, min(2000, $maxWidth));
+        $maxHeight = max(200, min(2500, $maxHeight));
+        $quality = max(50, min(95, $quality));
+
+        $sourcePath = $file->getRealPath();
+        $info = $sourcePath ? @getimagesize($sourcePath) : false;
+
+        if (! $info || ! function_exists('imagecreatetruecolor')) {
+            return upload_media($file, 'team', $oldPath);
+        }
+
+        $source = match ($info['mime'] ?? '') {
+            'image/jpeg' => @imagecreatefromjpeg($sourcePath),
+            'image/png' => @imagecreatefrompng($sourcePath),
+            'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($sourcePath) : false,
+            default => false,
+        };
+
+        if (! $source) {
+            return upload_media($file, 'team', $oldPath);
+        }
+
+        $width = imagesx($source);
+        $height = imagesy($source);
+
+        if ($crop) {
+            $targetWidth = $maxWidth;
+            $targetHeight = $maxHeight;
+            $sourceAspect = $width / max($height, 1);
+            $targetAspect = $targetWidth / max($targetHeight, 1);
+
+            if ($sourceAspect > $targetAspect) {
+                $sourceHeight = $height;
+                $sourceWidth = (int) round($height * $targetAspect);
+                $sourceX = (int) round(($width - $sourceWidth) / 2);
+                $sourceY = 0;
+            } else {
+                $sourceWidth = $width;
+                $sourceHeight = (int) round($width / $targetAspect);
+                $sourceX = 0;
+                $sourceY = (int) round(($height - $sourceHeight) / 2);
+            }
+        } else {
+            $scale = min(1, $maxWidth / max($width, 1), $maxHeight / max($height, 1));
+            $targetWidth = max(1, (int) round($width * $scale));
+            $targetHeight = max(1, (int) round($height * $scale));
+            $sourceWidth = $width;
+            $sourceHeight = $height;
+            $sourceX = 0;
+            $sourceY = 0;
+        }
+
+        $canvas = imagecreatetruecolor($targetWidth, $targetHeight);
+        $white = imagecolorallocate($canvas, 255, 255, 255);
+        imagefill($canvas, 0, 0, $white);
+        imagecopyresampled(
+            $canvas,
+            $source,
+            0,
+            0,
+            $sourceX,
+            $sourceY,
+            $targetWidth,
+            $targetHeight,
+            $sourceWidth,
+            $sourceHeight
+        );
+
+        ob_start();
+        imagejpeg($canvas, null, $quality);
+        $contents = ob_get_clean();
+
+        imagedestroy($source);
+        imagedestroy($canvas);
+
+        if ($contents === false || $contents === '') {
+            throw ValidationException::withMessages([
+                'photo' => 'The photo could not be compressed. Please try another image.',
+            ]);
+        }
+
+        $path = 'team/'.Str::random(40).'.jpg';
+
+        try {
+            $stored = Storage::disk('public')->put($path, $contents);
+
+            if (! $stored || ! Storage::disk('public')->exists($path)) {
+                throw new RuntimeException('The optimised member photo was not written to the public disk.');
+            }
+        } catch (Throwable $exception) {
+            Log::error('Member photo optimisation failed.', [
+                'disk_root' => config('filesystems.disks.public.root'),
+                'app_url' => config('app.url'),
+                'error' => $exception->getMessage(),
+            ]);
+
+            throw ValidationException::withMessages([
+                'photo' => 'The photo could not be saved on the server. Check storage permissions and try again.',
+            ]);
+        }
+
+        if ($oldPath && ! Str::startsWith($oldPath, ['http://', 'https://', '/'])) {
+            Storage::disk('public')->delete($oldPath);
+        }
+
+        return $path;
+    }
+}
+
+if (! function_exists('optimise_existing_team_photo')) {
+    function optimise_existing_team_photo(
+        ?string $path,
+        int $maxWidth = 1000,
+        int $maxHeight = 1250,
+        int $quality = 82,
+        bool $crop = false
+    ): ?string {
+        if (! $path || Str::startsWith($path, ['http://', 'https://', '/'])) {
+            return null;
+        }
+
+        $disk = Storage::disk('public');
+
+        if (! $disk->exists($path)) {
+            return null;
+        }
+
+        $absolutePath = $disk->path($path);
+
+        if (! is_file($absolutePath)) {
+            return null;
+        }
+
+        $mime = @mime_content_type($absolutePath) ?: 'image/jpeg';
+        $upload = new UploadedFile($absolutePath, basename($absolutePath), $mime, null, true);
+
+        return store_optimised_team_photo($upload, $path, $maxWidth, $maxHeight, $quality, $crop);
+    }
+}
+
 if (! function_exists('delete_media')) {
     function delete_media(?string $path): void
     {

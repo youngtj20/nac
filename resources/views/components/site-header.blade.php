@@ -65,11 +65,13 @@
             <button type="button" data-search-open class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink/60 transition hover:border-brand-300 hover:text-brand-800" aria-label="Search this website">
                 <x-icon name="search" class="h-[17px] w-[17px]" />
             </button>
-            <a href="{{ route('address.lookup') }}" class="hidden items-center gap-2 whitespace-nowrap rounded-full bg-brand-800 px-3 py-2.5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-brand-900 sm:inline-flex">
-                <x-icon name="map-pin" class="h-4 w-4 text-mint-300" />
-                <span class="{{ $navSpacing > 0 ? 'hidden' : 'hidden 2xl:inline' }}">{{ content('global.header_verify_full') }}</span>
-                <span class="{{ $navSpacing > 0 ? 'inline' : '2xl:hidden' }}">{{ content('global.header_verify_short') }}</span>
-            </a>
+            @if (setting('header_verify_enabled', '1') === '1')
+                <a href="{{ route('address.lookup') }}" class="hidden items-center gap-2 whitespace-nowrap rounded-full bg-brand-800 px-3 py-2.5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-brand-900 sm:inline-flex">
+                    <x-icon name="map-pin" class="h-4 w-4 text-mint-300" />
+                    <span class="{{ $navSpacing > 0 ? 'hidden' : 'hidden 2xl:inline' }}">{{ content('global.header_verify_full') }}</span>
+                    <span class="{{ $navSpacing > 0 ? 'inline' : '2xl:hidden' }}">{{ content('global.header_verify_short') }}</span>
+                </a>
+            @endif
             <button type="button" data-mobile-open class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-brand-900 xl:hidden" aria-label="Open menu" aria-expanded="false">
                 <x-icon name="menu" class="h-5 w-5" />
             </button>

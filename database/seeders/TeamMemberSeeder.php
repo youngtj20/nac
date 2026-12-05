@@ -63,7 +63,7 @@ class TeamMemberSeeder extends Seeder
         ];
 
         foreach ($members as $member) {
-            TeamMember::create([...$member, 'is_active' => true]);
+            TeamMember::create([...$member, 'member_group' => 'leadership', 'is_active' => true]);
         }
     }
 }

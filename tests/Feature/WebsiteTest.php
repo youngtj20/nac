@@ -7,8 +7,10 @@ use App\Models\Menu;
 use App\Models\MenuItem;
 use App\Models\Post;
 use App\Models\State;
+use App\Models\TeamMember;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -156,6 +158,121 @@ class WebsiteTest extends TestCase
             ->assertRedirect(route('admin.navigation.index'));
 
         $this->assertDatabaseMissing('menu_items', ['id' => $item->id]);
+    }
+
+    public function test_council_members_page_is_separate_from_leadership(): void
+    {
+        TeamMember::create([
+            'name' => 'Leader Person',
+            'position' => 'Chairman',
+            'member_group' => 'leadership',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+
+        TeamMember::create([
+            'name' => 'Council Person',
+            'position' => 'Council Member',
+            'member_group' => 'council',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+
+        $this->get(route('council-members.index'))
+            ->assertOk()
+            ->assertSee('Council Person')
+            ->assertDontSee('Leader Person');
+
+        $this->get(route('leadership.index'))
+            ->assertOk()
+            ->assertSee('Leader Person')
+            ->assertDontSee('Council Person');
+    }
+
+    public function test_admin_can_upload_a_council_member_photo(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+
+        $this->actingAs($admin)->post(route('admin.team.store'), [
+            'name' => 'Photo Council Member',
+            'position' => 'Council Member',
+            'member_group' => 'council',
+            'photo' => UploadedFile::fake()->image('council-member.jpg', 2000, 2500),
+            'sort_order' => 1,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.team.index'));
+
+        $member = TeamMember::where('name', 'Photo Council Member')->firstOrFail();
+
+        $this->assertNotNull($member->photo);
+        $this->assertStringEndsWith('.jpg', $member->photo);
+        Storage::disk('public')->assertExists($member->photo);
+
+        $dimensions = getimagesize(Storage::disk('public')->path($member->photo));
+        $this->assertSame(1000, $dimensions[0]);
+        $this->assertSame(1250, $dimensions[1]);
+
+        $this->get(route('council-members.index'))
+            ->assertOk()
+            ->assertSee('Photo Council Member');
+    }
+
+    public function test_admin_can_set_custom_council_member_photo_dimensions(): void
+    {
+        Storage::fake('public');
+
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+
+        $this->actingAs($admin)->post(route('admin.team.store'), [
+            'name' => 'Custom Size Member',
+            'position' => 'Council Member',
+            'member_group' => 'council',
+            'photo' => UploadedFile::fake()->image('large-member.jpg', 2000, 2500),
+            'photo_width' => 640,
+            'photo_height' => 800,
+            'photo_quality' => 75,
+            'photo_crop' => 1,
+            'sort_order' => 1,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.team.index'));
+
+        $member = TeamMember::where('name', 'Custom Size Member')->firstOrFail();
+        $dimensions = getimagesize(Storage::disk('public')->path($member->photo));
+
+        $this->assertSame(640, $dimensions[0]);
+        $this->assertSame(800, $dimensions[1]);
+    }
+
+    public function test_admin_can_update_council_member_card_size(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+
+        $this->actingAs($admin)->put(route('admin.team.card-size'), [
+            'council_card_size' => 'compact',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('settings', [
+            'key' => 'council_card_size',
+            'value' => 'compact',
+        ]);
+    }
+
+    public function test_admin_can_hide_header_verification_button(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+
+        $this->actingAs($admin)->put(route('admin.settings.update'), [
+            'settings' => [
+                'header_verify_enabled' => '0',
+            ],
+        ])->assertRedirect(route('admin.settings.edit'));
+
+        $this->assertDatabaseHas('settings', [
+            'key' => 'header_verify_enabled',
+            'value' => '0',
+        ]);
     }
 
     public function test_admin_area_requires_authentication(): void

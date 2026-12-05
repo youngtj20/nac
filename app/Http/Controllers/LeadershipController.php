@@ -9,7 +9,7 @@ class LeadershipController extends Controller
 {
     public function index(): View
     {
-        $leaders = TeamMember::active()->get();
+        $leaders = TeamMember::active()->leadership()->get();
 
         return view('leadership.index', compact('leaders'));
     }

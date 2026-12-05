@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CouncilMemberController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
@@ -51,6 +52,7 @@ Route::get('/resources/faqs', [FaqController::class, 'index'])->name('faqs.index
 Route::get('/media/gallery', [GalleryController::class, 'index'])->name('gallery.index');
 
 Route::get('/about/leadership', [LeadershipController::class, 'index'])->name('leadership.index');
+Route::get('/about/council-members', [CouncilMemberController::class, 'index'])->name('council-members.index');
 
 Route::get('/address-lookup', [AddressLookupController::class, 'index'])->name('address.lookup');
 
@@ -94,6 +96,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('focus-areas', FocusAreaController::class)->except('show');
         Route::resource('sliders', SliderController::class)->except('show');
         Route::resource('states', AdminStateController::class)->except('show');
+        Route::put('team/card-size', [TeamMemberController::class, 'updateCardSize'])->name('team.card-size');
         Route::resource('team', TeamMemberController::class)->except('show');
         Route::resource('publications', App\Http\Controllers\Admin\PublicationController::class)->except('show');
         Route::resource('gallery', App\Http\Controllers\Admin\GalleryController::class)->except('show');
