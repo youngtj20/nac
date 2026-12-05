@@ -41,7 +41,7 @@
             </span>
         </a>
 
-        <nav class="nav-primary {{ $navSpacing > 0 ? 'nav-spaced' : '' }} {{ $primaryMenu->count() >= 5 ? 'nav-dense' : '' }} hidden items-center xl:flex" style="--nav-gap: {{ $navSpacing }}px" aria-label="Primary">
+        <nav class="nav-primary {{ $navSpacing > 0 ? 'nav-spaced' : '' }} {{ $primaryMenu->count() >= 7 ? 'nav-dense' : '' }} hidden items-center xl:flex" style="--nav-gap: {{ $navSpacing }}px" aria-label="Primary">
             @foreach ($primaryMenu as $item)
                 @if ($item->children->isNotEmpty())
                     <div class="nav-item relative">
