@@ -226,7 +226,24 @@
     }
 
     .nav-primary {
-        gap: clamp(0px, calc(2px + (100vw - 1280px) / 12), var(--nav-gap, 0px));
+        gap: var(--nav-gap, 0px);
+    }
+
+    @media (max-width: 1340px) {
+        .nav-primary.nav-spaced .nav-link {
+            padding-left: 2px;
+            padding-right: 2px;
+        }
+
+        .nav-primary.nav-spaced.nav-dense {
+            gap: min(var(--nav-gap, 0px), 7px);
+        }
+    }
+
+    @media (min-width: 1341px) {
+        .nav-primary.nav-spaced.nav-dense {
+            gap: min(var(--nav-gap, 0px), 8px);
+        }
     }
 
     .nav-link {

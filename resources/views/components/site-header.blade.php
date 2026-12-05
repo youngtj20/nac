@@ -1,6 +1,7 @@
 @php
     $slug = request()->route('slug');
     $navSpacing = (int) setting('nav_item_spacing', 0);
+    $primaryMenu = menu_items('primary');
 @endphp
 
 @if (setting('announcement_enabled', '1') === '1' && setting('announcement_text'))
@@ -40,8 +41,8 @@
             </span>
         </a>
 
-        <nav class="nav-primary hidden items-center xl:flex" style="--nav-gap: {{ $navSpacing }}px" aria-label="Primary">
-            @foreach (menu_items('primary') as $item)
+        <nav class="nav-primary {{ $navSpacing > 0 ? 'nav-spaced' : '' }} {{ $primaryMenu->count() >= 5 ? 'nav-dense' : '' }} hidden items-center xl:flex" style="--nav-gap: {{ $navSpacing }}px" aria-label="Primary">
+            @foreach ($primaryMenu as $item)
                 @if ($item->children->isNotEmpty())
                     <div class="nav-item relative">
                         <button type="button" class="nav-link {{ $item->isActive() ? 'is-active' : '' }}" aria-haspopup="true">
@@ -89,7 +90,7 @@
     </div>
     <div class="h-[calc(100vh-80px)] overflow-y-auto px-5 py-5">
         <a href="{{ route('home') }}" class="block border-b border-line py-3.5 text-[16px] font-bold text-ink">Home</a>
-        @foreach (menu_items('primary') as $item)
+        @foreach ($primaryMenu as $item)
             @if ($item->children->isNotEmpty())
                 <details class="group border-b border-line py-1.5">
                     <summary class="flex cursor-pointer list-none items-center justify-between py-2.5 text-[16px] font-bold {{ $item->isActive() ? 'text-brand-800' : 'text-ink' }}">

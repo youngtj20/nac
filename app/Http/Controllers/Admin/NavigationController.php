@@ -23,7 +23,7 @@ class NavigationController extends Controller
     public function updateSpacing(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'nav_item_spacing' => ['required', 'integer', 'min:0', 'max:8'],
+            'nav_item_spacing' => ['required', 'integer', 'min:0', 'max:15'],
         ]);
 
         Setting::updateOrCreate(

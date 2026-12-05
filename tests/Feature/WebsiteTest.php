@@ -115,12 +115,12 @@ class WebsiteTest extends TestCase
             ->assertSee('Desktop menu item spacing');
 
         $this->actingAs($admin)->put(route('admin.navigation.spacing'), [
-            'nav_item_spacing' => 6,
+            'nav_item_spacing' => 15,
         ])->assertRedirect(route('admin.navigation.index'));
 
         $this->assertDatabaseHas('settings', [
             'key' => 'nav_item_spacing',
-            'value' => '6',
+            'value' => '15',
         ]);
 
         $this->actingAs($admin)->post(route('admin.navigation.store'), [
