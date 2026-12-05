@@ -54,7 +54,7 @@ The information architecture and copy follow the attached **Website Structure Pr
 - Newsletter subscribers.
 - Site settings including the announcement bar, contact details, homepage statistics, social links and newsletter copy.
 - **Site content** editor covering public headings, descriptions, buttons, labels and page/section images — including the homepage, page headers, contact copy and address-verification copy.
-- **Navigation** editor for the primary header menu and dropdown submenus, including optional mobile labels, ordering, visibility and safe desktop item spacing (0–15px).
+- **Navigation** editor for the primary header menu and dropdown submenus, including optional mobile labels, ordering, visibility and safe desktop item spacing (0–32px).
 - **Administrator** and **Editor** roles. Editors manage content; only administrators can change settings or manage users.
 - Profile and password management.
 
