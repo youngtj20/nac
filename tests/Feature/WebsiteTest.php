@@ -111,7 +111,17 @@ class WebsiteTest extends TestCase
         $this->actingAs($admin)->get('/admin/navigation')
             ->assertOk()
             ->assertSee('Primary navigation')
-            ->assertSee('Add menu item');
+            ->assertSee('Add menu item')
+            ->assertSee('Desktop menu item spacing');
+
+        $this->actingAs($admin)->put(route('admin.navigation.spacing'), [
+            'nav_item_spacing' => 6,
+        ])->assertRedirect(route('admin.navigation.index'));
+
+        $this->assertDatabaseHas('settings', [
+            'key' => 'nav_item_spacing',
+            'value' => '6',
+        ]);
 
         $this->actingAs($admin)->post(route('admin.navigation.store'), [
             'menu_id' => Menu::where('location', 'primary')->firstOrFail()->id,

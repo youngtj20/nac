@@ -11,6 +11,22 @@
         </a>
     </x-admin.page-header>
 
+    <div class="mb-5 admin-card p-5 sm:p-6">
+        <form action="{{ route('admin.navigation.spacing') }}" method="POST" class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            @csrf
+            @method('PUT')
+            <div class="max-w-xl">
+                <label for="nav_item_spacing" class="admin-label">Desktop menu item spacing</label>
+                <p class="mb-2 text-[11.5px] leading-relaxed text-slate-400">Adds horizontal space between top-level header items. Values from 0–8px. Spacing scales up on wider screens and stays compact at 1280px to prevent overlap.</p>
+                <input id="nav_item_spacing" name="nav_item_spacing" type="number" min="0" max="8" value="{{ old('nav_item_spacing', setting('nav_item_spacing', 0)) }}" class="admin-input max-w-[140px]">
+            </div>
+            <button type="submit" class="admin-btn-primary shrink-0">
+                <x-icon name="check" class="h-4 w-4" />
+                Save spacing
+            </button>
+        </form>
+    </div>
+
     <div class="space-y-5">
         @foreach ($menus as $menu)
             <div class="admin-card overflow-hidden">

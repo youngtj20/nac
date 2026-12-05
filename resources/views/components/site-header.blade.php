@@ -1,5 +1,6 @@
 @php
     $slug = request()->route('slug');
+    $navSpacing = (int) setting('nav_item_spacing', 0);
 @endphp
 
 @if (setting('announcement_enabled', '1') === '1' && setting('announcement_text'))
@@ -39,7 +40,7 @@
             </span>
         </a>
 
-        <nav class="hidden items-center xl:flex" aria-label="Primary">
+        <nav class="nav-primary hidden items-center xl:flex" style="--nav-gap: {{ $navSpacing }}px" aria-label="Primary">
             @foreach (menu_items('primary') as $item)
                 @if ($item->children->isNotEmpty())
                     <div class="nav-item relative">
@@ -65,8 +66,8 @@
             </button>
             <a href="{{ route('address.lookup') }}" class="hidden items-center gap-2 whitespace-nowrap rounded-full bg-brand-800 px-3 py-2.5 text-[0.8125rem] font-semibold text-white transition-colors hover:bg-brand-900 sm:inline-flex">
                 <x-icon name="map-pin" class="h-4 w-4 text-mint-300" />
-                <span class="hidden 2xl:inline">{{ content('global.header_verify_full') }}</span>
-                <span class="2xl:hidden">{{ content('global.header_verify_short') }}</span>
+                <span class="{{ $navSpacing > 0 ? 'hidden' : 'hidden 2xl:inline' }}">{{ content('global.header_verify_full') }}</span>
+                <span class="{{ $navSpacing > 0 ? 'inline' : '2xl:hidden' }}">{{ content('global.header_verify_short') }}</span>
             </a>
             <button type="button" data-mobile-open class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-brand-900 xl:hidden" aria-label="Open menu" aria-expanded="false">
                 <x-icon name="menu" class="h-5 w-5" />

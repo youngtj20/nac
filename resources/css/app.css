@@ -225,6 +225,10 @@
         @apply fixed inset-0 z-[80] bg-brand-950/95 backdrop-blur-sm;
     }
 
+    .nav-primary {
+        gap: clamp(0px, calc(2px + (100vw - 1280px) / 12), var(--nav-gap, 0px));
+    }
+
     .nav-link {
         @apply relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-1 py-2 text-[16px] font-semibold tracking-[-0.005em] text-ink/75 transition-colors hover:text-brand-800;
     }

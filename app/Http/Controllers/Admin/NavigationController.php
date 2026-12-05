@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Menu;
 use App\Models\MenuItem;
+use App\Models\Setting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,6 +18,20 @@ class NavigationController extends Controller
         return view('admin.navigation.index', [
             'menus' => Menu::query()->with(['topItems.children'])->orderBy('id')->get(),
         ]);
+    }
+
+    public function updateSpacing(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'nav_item_spacing' => ['required', 'integer', 'min:0', 'max:8'],
+        ]);
+
+        Setting::updateOrCreate(
+            ['key' => 'nav_item_spacing'],
+            ['value' => (string) $data['nav_item_spacing'], 'group' => 'general']
+        );
+
+        return redirect()->route('admin.navigation.index')->with('status', 'Menu item spacing updated.');
     }
 
     public function create(Request $request): View

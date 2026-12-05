@@ -80,6 +80,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('content', [ContentController::class, 'update'])->name('content.update');
 
         Route::get('navigation', [NavigationController::class, 'index'])->name('navigation.index');
+        Route::put('navigation/spacing', [NavigationController::class, 'updateSpacing'])->name('navigation.spacing');
         Route::get('navigation/create', [NavigationController::class, 'create'])->name('navigation.create');
         Route::post('navigation', [NavigationController::class, 'store'])->name('navigation.store');
         Route::get('navigation/{navigation}/edit', [NavigationController::class, 'edit'])->name('navigation.edit');
