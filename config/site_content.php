@@ -45,6 +45,20 @@ return [
         'footer.terms_label' => ['label' => 'Footer terms link label', 'type' => 'text', 'default' => 'Terms of use'],
         'footer.accessibility_label' => ['label' => 'Footer accessibility link label', 'type' => 'text', 'default' => 'Accessibility'],
 
+        // Homepage section visibility
+        'home.sections.hero' => ['label' => 'Show hero slider', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.stats' => ['label' => 'Show structural statistics strip', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.why' => ['label' => 'Show “Why addressing matters” section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.about' => ['label' => 'Show About the Council section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.band' => ['label' => 'Show programme band section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.programmes' => ['label' => 'Show programme areas section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.coverage' => ['label' => 'Show national coverage section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.verification' => ['label' => 'Show Address Verification section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.news' => ['label' => 'Show latest news section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.publications' => ['label' => 'Show publications section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.cta' => ['label' => 'Show stakeholder call-to-action section', 'type' => 'toggle', 'default' => '1'],
+        'home.sections.partners' => ['label' => 'Show partners strip', 'type' => 'toggle', 'default' => '1'],
+
         // Homepage hero
         'home.hero.highlight' => ['label' => 'Highlighted phrase in slide titles', 'type' => 'text', 'default' => 'National Addressing System', 'hint' => 'Matched inside the slide title and styled with the mint highlight.'],
         'home.hero.fallback_image' => ['label' => 'Fallback hero image', 'type' => 'image', 'default' => 'images/photos/hero-city.jpg'],
@@ -406,6 +420,11 @@ return [
             'global.newsletter_eyebrow', 'global.newsletter_heading', 'global.newsletter_placeholder', 'global.newsletter_button',
             'global.newsletter_note', 'global.portal_label', 'global.footer_verify_label', 'global.footer_enquiry_label',
             'global.footer_legal', 'global.copyright', 'footer.contact_heading', 'footer.privacy_label', 'footer.terms_label', 'footer.accessibility_label',
+        ]],
+        'home_sections' => ['label' => 'Homepage — Section visibility', 'description' => 'Turn entire homepage sections on or off without deleting their content.', 'fields' => [
+            'home.sections.hero', 'home.sections.stats', 'home.sections.why', 'home.sections.about',
+            'home.sections.band', 'home.sections.programmes', 'home.sections.coverage', 'home.sections.verification',
+            'home.sections.news', 'home.sections.publications', 'home.sections.cta', 'home.sections.partners',
         ]],
         'home_hero' => ['label' => 'Homepage — Hero', 'description' => 'Extra labels and image around the editable hero slides.', 'fields' => [
             'home.hero.highlight', 'home.hero.fallback_image', 'home.hero.explore_label', 'home.hero.resources_label',

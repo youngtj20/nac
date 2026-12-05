@@ -50,6 +50,13 @@ if (! function_exists('content')) {
     }
 }
 
+if (! function_exists('content_enabled')) {
+    function content_enabled(string $key, bool $default = true): bool
+    {
+        return content($key, $default ? '1' : '0') === '1';
+    }
+}
+
 if (! function_exists('content_image')) {
     function content_image(string $key, ?string $fallback = null): ?string
     {

@@ -77,7 +77,19 @@
 
                         <div class="mt-5 grid gap-4 sm:grid-cols-2">
                             @foreach ($group['fields'] as $key => $field)
-                                @if (($field['type'] ?? 'text') === 'image')
+                                @if (($field['type'] ?? 'text') === 'toggle')
+                                    <div class="sm:col-span-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+                                        <label class="flex cursor-pointer items-start gap-3">
+                                            <input type="checkbox" name="content[{{ $key }}]" value="1" @checked(old('content.'.$key, $field['value']) === '1') class="mt-0.5 rounded border-slate-300 text-brand-700 focus:ring-brand-500">
+                                            <span>
+                                                <span class="block text-[12.5px] font-semibold text-slate-800">{{ $field['label'] }}</span>
+                                                @if (! empty($field['hint']))
+                                                    <span class="mt-0.5 block text-[11px] text-slate-400">{{ $field['hint'] }}</span>
+                                                @endif
+                                            </span>
+                                        </label>
+                                    </div>
+                                @elseif (($field['type'] ?? 'text') === 'image')
                                     <div class="sm:col-span-2 rounded-lg border border-slate-200 p-4">
                                         <label class="admin-label" for="{{ $field['id'] }}">{{ $field['label'] }}</label>
                                         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">

@@ -4,6 +4,7 @@
 
 @section('content')
     {{-- Hero --}}
+    @if (content_enabled('home.sections.hero'))
     <section class="relative overflow-hidden bg-white">
         <div class="pointer-events-none absolute inset-0 bg-wave opacity-80" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-mint-100/70 blur-3xl" aria-hidden="true"></div>
@@ -120,7 +121,10 @@
         </div>
     </section>
 
-    {{-- Structural statistics --}}
+        @endif
+
+{{-- Structural statistics --}}
+    @if (content_enabled('home.sections.stats'))
     <section class="border-y border-line bg-white">
         <div class="container-x">
             <div class="grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
@@ -142,7 +146,10 @@
         </div>
     </section>
 
-    {{-- Why addressing matters --}}
+        @endif
+
+{{-- Why addressing matters --}}
+    @if (content_enabled('home.sections.why'))
     <section id="why-addressing" class="section relative overflow-hidden bg-mint-50">
         <div class="pointer-events-none absolute inset-0 bg-contour opacity-70" aria-hidden="true"></div>
         <div class="container-x relative">
@@ -166,7 +173,10 @@
         </div>
     </section>
 
-    {{-- About and mandate --}}
+        @endif
+
+{{-- About and mandate --}}
+    @if (content_enabled('home.sections.about'))
     <section class="section">
         <div class="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div class="relative lg:col-span-5">
@@ -224,7 +234,10 @@
         </div>
     </section>
 
-    {{-- Green programme band --}}
+        @endif
+
+{{-- Green programme band --}}
+    @if (content_enabled('home.sections.band'))
     <section class="relative overflow-hidden bg-brand-800 text-white">
         <div class="absolute inset-0 bg-grid opacity-40" aria-hidden="true"></div>
         <div class="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-600/30 blur-3xl" aria-hidden="true"></div>
@@ -261,7 +274,10 @@
         </div>
     </section>
 
-    {{-- Programme areas --}}
+        @endif
+
+{{-- Programme areas --}}
+    @if (content_enabled('home.sections.programmes'))
     <section class="section">
         <div class="container-x">
             <x-ui.section-heading
@@ -297,7 +313,10 @@
         </div>
     </section>
 
-    {{-- National coverage --}}
+        @endif
+
+{{-- National coverage --}}
+    @if (content_enabled('home.sections.coverage'))
     <section class="section relative overflow-hidden bg-mint-50">
         <div class="pointer-events-none absolute inset-0 bg-contour opacity-60" aria-hidden="true"></div>
         <div class="container-x relative grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -350,7 +369,10 @@
         </div>
     </section>
 
-    {{-- Address verification --}}
+        @endif
+
+{{-- Address verification --}}
+    @if (content_enabled('home.sections.verification'))
     <section class="section">
         <div class="container-x">
             <div class="relative overflow-hidden rounded-2xl bg-navy-900 px-6 py-9 text-white sm:px-10 lg:px-12 lg:py-11">
@@ -393,7 +415,10 @@
         </div>
     </section>
 
-    {{-- News --}}
+        @endif
+
+{{-- News --}}
+    @if (content_enabled('home.sections.news'))
     <section class="section pt-4">
         <div class="container-x">
             <x-ui.section-heading
@@ -423,7 +448,10 @@
         </div>
     </section>
 
-    {{-- Publications --}}
+        @endif
+
+{{-- Publications --}}
+    @if (content_enabled('home.sections.publications'))
     <section class="section bg-mint-50">
         <div class="container-x grid min-w-0 gap-10 lg:grid-cols-12 lg:gap-16">
             <div class="min-w-0 lg:col-span-5">
@@ -459,7 +487,10 @@
         </div>
     </section>
 
-    {{-- Stakeholder CTA --}}
+        @endif
+
+{{-- Stakeholder CTA --}}
+    @if (content_enabled('home.sections.cta'))
     <section class="section">
         <div class="container-x">
             <div class="relative overflow-hidden rounded-2xl bg-brand-950 px-6 py-10 text-white sm:px-10 lg:px-14 lg:py-14">
@@ -485,7 +516,10 @@
         </div>
     </section>
 
-    {{-- Partners --}}
+        @endif
+
+{{-- Partners --}}
+    @if (content_enabled('home.sections.partners'))
     <section class="border-t border-line bg-white py-12">
         <div class="container-x">
             <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -506,4 +540,6 @@
             </div>
         </div>
     </section>
+    @endif
+
 @endsection

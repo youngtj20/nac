@@ -275,6 +275,22 @@ class WebsiteTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_disable_homepage_sections(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+
+        $this->actingAs($admin)->put(route('admin.content.update'), [
+            'content' => [
+                'home.sections.verification' => '0',
+            ],
+        ])->assertRedirect(route('admin.content.edit'));
+
+        $this->assertDatabaseHas('settings', [
+            'key' => 'content.home.sections.verification',
+            'value' => '0',
+        ]);
+    }
+
     public function test_admin_area_requires_authentication(): void
     {
         $this->get('/admin')->assertRedirect(route('admin.login'));

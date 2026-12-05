@@ -45,6 +45,15 @@ class ContentController extends Controller
         foreach ($fields as $key => $field) {
             $type = $field['type'] ?? 'text';
 
+            if ($type === 'toggle') {
+                Setting::updateOrCreate(
+                    ['key' => "content.{$key}"],
+                    ['value' => ! empty($input[$key]) ? '1' : '0', 'group' => 'content']
+                );
+
+                continue;
+            }
+
             if ($type === 'image') {
                 if (! empty($remove[$key])) {
                     $current = setting("content.{$key}");

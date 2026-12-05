@@ -39,6 +39,10 @@
         <a href="{{ route('admin.team.index') }}" class="rounded-full border px-4 py-2 text-[12px] font-semibold transition {{ ! $group ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-200 bg-white text-slate-500 hover:border-brand-300 hover:text-brand-700' }}">All members</a>
         <a href="{{ route('admin.team.index', ['group' => 'leadership']) }}" class="rounded-full border px-4 py-2 text-[12px] font-semibold transition {{ $group === 'leadership' ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-200 bg-white text-slate-500 hover:border-brand-300 hover:text-brand-700' }}">Leadership &amp; Secretariat</a>
         <a href="{{ route('admin.team.index', ['group' => 'council']) }}" class="rounded-full border px-4 py-2 text-[12px] font-semibold transition {{ $group === 'council' ? 'border-brand-700 bg-brand-700 text-white' : 'border-slate-200 bg-white text-slate-500 hover:border-brand-300 hover:text-brand-700' }}">Council members</a>
+        <a href="{{ route('council-members.index') }}" target="_blank" rel="noopener" class="ml-auto inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-[12px] font-semibold text-brand-700 transition hover:border-brand-300 hover:bg-brand-50">
+            View Council members page
+            <x-icon name="external" class="h-3.5 w-3.5" />
+        </a>
     </div>
 
     <div class="admin-card overflow-hidden">
