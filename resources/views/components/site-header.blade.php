@@ -91,7 +91,6 @@
         </button>
     </div>
     <div class="h-[calc(100vh-80px)] overflow-y-auto px-5 py-5">
-        <a href="{{ route('home') }}" class="block border-b border-line py-3.5 text-[16px] font-bold text-ink">Home</a>
         @foreach ($primaryMenu as $item)
             @if ($item->children->isNotEmpty())
                 <details class="group border-b border-line py-1.5">
