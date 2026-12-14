@@ -290,10 +290,6 @@
                                 <a href="{{ route('programmes.show', $programme) }}" class="after:absolute after:inset-0">{{ $programme->title }}</a>
                             </h3>
                             <p class="mt-2.5 flex-1 text-[15px] leading-relaxed text-muted">{{ excerpt_text($programme->summary, 135) }}</p>
-                            <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-800">
-                                Explore programme
-                                <x-icon name="arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                            </span>
                         </article>
                     </div>
                 @endforeach

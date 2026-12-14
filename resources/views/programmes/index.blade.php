@@ -30,10 +30,6 @@
                                 <a href="{{ route('programmes.show', $programme) }}" class="transition-colors group-hover:text-brand-700">{{ $programme->title }}</a>
                             </h2>
                             <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink/55">{{ excerpt_text($programme->summary, 190) }}</p>
-                            <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-700">
-                                {{ content('programmes.explore_label') }}
-                                <x-icon name="arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                            </span>
                         </div>
                     </article>
                 @endforeach

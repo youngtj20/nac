@@ -397,7 +397,6 @@ return [
         'programmes.approach_eyebrow' => ['label' => 'Approach eyebrow', 'type' => 'text', 'default' => 'How we work'],
         'programmes.approach_heading' => ['label' => 'Approach heading', 'type' => 'text', 'default' => 'A single system, delivered in three layers'],
         'programmes.approach_description' => ['label' => 'Approach description', 'type' => 'textarea', 'default' => 'Standards, a maintained register and trusted verification are the foundation of everything we do.'],
-        'programmes.explore_label' => ['label' => 'Programme card link label', 'type' => 'text', 'default' => 'Explore programme'],
 
         // Publications index
         'publications.note_heading' => ['label' => 'Information desk heading', 'type' => 'text', 'default' => 'Need a printed copy or an alternative format?'],
@@ -535,7 +534,7 @@ return [
             'leadership.card_two_text', 'leadership.card_three_title', 'leadership.card_three_text',
         ]],
         'programmes_index' => ['label' => 'Programmes page copy', 'fields' => [
-            'programmes.approach_eyebrow', 'programmes.approach_heading', 'programmes.approach_description', 'programmes.explore_label',
+            'programmes.approach_eyebrow', 'programmes.approach_heading', 'programmes.approach_description',
             'programmes.approach_card_one_title', 'programmes.approach_card_one_text',
             'programmes.approach_card_two_title', 'programmes.approach_card_two_text',
             'programmes.approach_card_three_title', 'programmes.approach_card_three_text',
