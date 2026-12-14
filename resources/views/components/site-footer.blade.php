@@ -49,16 +49,6 @@
                 <p class="mt-3 max-w-sm text-[14.5px] leading-relaxed text-white/55">
                     {{ setting('footer_about', 'A unified national addressing framework that makes every property, street, business and community in Nigeria identifiable, accessible and connected.') }}
                 </p>
-                <div class="mt-6 flex flex-wrap items-center gap-2.5">
-                    <a href="{{ route('address.lookup') }}" class="inline-flex items-center gap-2 rounded-full bg-mint-300 px-4 py-2.5 text-[11.5px] font-semibold text-brand-950 transition hover:bg-mint-200">
-                        <x-icon name="map-pin" class="h-3.5 w-3.5" />
-                        {{ content('global.footer_verify_label') }}
-                    </a>
-                    <a href="{{ setting('portal_url', '#') }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[11.5px] font-semibold text-white/70 transition hover:border-white/35 hover:text-white">
-                        {{ content('global.portal_label') }}
-                        <x-icon name="external" class="h-3.5 w-3.5" />
-                    </a>
-                </div>
                 @if ($socials->isNotEmpty())
                     <div class="mt-6 flex items-center gap-2.5">
                         @foreach ($socials as $network => $url)

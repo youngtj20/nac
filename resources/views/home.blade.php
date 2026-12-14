@@ -65,8 +65,6 @@
                                         {{ content('home.hero.resources_label') }}
                                         <x-icon name="arrow-right" class="h-3.5 w-3.5" />
                                     </a>
-                                    <span class="h-1 w-1 rounded-full bg-mint-400"></span>
-                                    <a href="{{ route('contact.show', ['category' => 'Partnership opportunities']) }}" class="text-[13px] font-semibold text-ink/50 transition hover:text-brand-800">{{ content('home.hero.stakeholder_label') }}</a>
                                 </div>
 
                                 <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[11.5px] text-ink/45">
@@ -219,16 +217,6 @@
                         {{ content('home.about.cta_label') }}
                         <x-icon name="arrow-right" class="h-4 w-4" />
                     </a>
-                    <a href="{{ route('page.show', 'mandate') }}" class="group inline-flex items-center gap-3 rounded-xl bg-navy-900 px-4 py-3 text-white transition hover:bg-navy-700">
-                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-mint-300">
-                            <x-icon name="target" class="h-4 w-4" />
-                        </span>
-                        <span class="leading-tight">
-                            <span class="block text-[9.5px] font-medium uppercase tracking-[0.1em] text-white/45">{{ content('home.about.secondary_eyebrow') }}</span>
-                            <span class="mt-0.5 block text-[12px] font-semibold">{{ content('home.about.secondary_label') }}</span>
-                        </span>
-                        <x-icon name="arrow-right" class="ml-1 h-3.5 w-3.5 text-white/50 transition group-hover:translate-x-0.5 group-hover:text-white" />
-                    </a>
                 </div>
             </div>
         </div>
@@ -350,11 +338,6 @@
                 </div>
 
                 <p class="mt-4 text-[11.5px] leading-relaxed text-ink/40">{{ content('home.coverage.note') }}</p>
-
-                <a href="{{ route('states.index') }}" class="btn-primary mt-6">
-                    {{ content('home.coverage.cta_label') }}
-                    <x-icon name="arrow-right" class="h-4 w-4" />
-                </a>
             </div>
 
             <div class="lg:col-span-7">
@@ -501,15 +484,13 @@
                     <h2 class="display-2 mt-4 text-white">{{ content('home.cta.heading') }}</h2>
                     <p class="mt-4 text-[1.0625rem] leading-relaxed text-white/60">{{ content('home.cta.description') }}</p>
                     <div class="mt-7 flex flex-wrap gap-3">
-                        <a href="{{ route('contact.show', ['category' => 'Partnership opportunities']) }}" class="btn-mint">
-                            {{ content('home.cta.primary_label') }}
-                            <x-icon name="arrow-right" class="h-4 w-4" />
-                        </a>
                         <a href="{{ route('contact.show') }}" class="btn-ghost-light">{{ content('home.cta.secondary_label') }}</a>
-                        <a href="{{ route('page.show', 'stakeholders') }}" class="inline-flex items-center gap-2 px-2 py-3 text-[14.5px] font-semibold text-white/70 transition hover:text-white">
-                            {{ content('home.cta.tertiary_label') }}
-                            <x-icon name="arrow-up-right" class="h-4 w-4" />
-                        </a>
+                        @if (trim(content('home.cta.tertiary_label')) !== '')
+                            <a href="{{ route('page.show', 'stakeholders') }}" class="inline-flex items-center gap-2 px-2 py-3 text-[14.5px] font-semibold text-white/70 transition hover:text-white">
+                                {{ content('home.cta.tertiary_label') }}
+                                <x-icon name="arrow-up-right" class="h-4 w-4" />
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>

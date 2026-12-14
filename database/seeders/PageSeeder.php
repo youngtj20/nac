@@ -287,9 +287,8 @@ HTML,
 </ul>
 <h2>Stakeholder engagement activities</h2>
 <p>The Council convenes stakeholder forums, technical working groups and consultations on standards, implementation and data governance. These engagements provide a channel for institutions to contribute to the development of the national addressing system.</p>
-<h2>Become a stakeholder</h2>
 <p>Organisations interested in supporting the national addressing programme can contact the Secretariat. Tell us about your institution, your area of expertise and how you would like to contribute.</p>
-<p><a href="/contact?category=Partnership%20opportunities" class="nac-button">Become a stakeholder</a> <a href="/contact" class="nac-button nac-button-outline">Contact the Council</a></p>
+<p><a href="/contact" class="nac-button">Contact the Council</a></p>
 HTML,
             ],
             [

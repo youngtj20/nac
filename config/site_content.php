@@ -35,8 +35,6 @@ return [
         'global.newsletter_placeholder' => ['label' => 'Newsletter email placeholder', 'type' => 'text', 'default' => 'Your email address'],
         'global.newsletter_button' => ['label' => 'Newsletter button label', 'type' => 'text', 'default' => 'Subscribe'],
         'global.newsletter_note' => ['label' => 'Newsletter privacy note', 'type' => 'text', 'default' => 'We respect your privacy. Unsubscribe at any time.'],
-        'global.portal_label' => ['label' => 'Footer portal label', 'type' => 'text', 'default' => 'NAC Portal'],
-        'global.footer_verify_label' => ['label' => 'Footer verification label', 'type' => 'text', 'default' => 'Address verification'],
         'global.footer_enquiry_label' => ['label' => 'Footer enquiry link label', 'type' => 'text', 'default' => 'Send an enquiry'],
         'global.footer_legal' => ['label' => 'Footer legal line', 'type' => 'text', 'default' => 'Official website of the Federal Republic of Nigeria'],
         'global.copyright' => ['label' => 'Footer copyright text', 'type' => 'text', 'default' => 'National Addressing Council. All rights reserved.'],
@@ -64,7 +62,6 @@ return [
         'home.hero.fallback_image' => ['label' => 'Fallback hero image', 'type' => 'image', 'default' => 'images/photos/hero-city.jpg'],
         'home.hero.explore_label' => ['label' => 'Secondary slide label', 'type' => 'text', 'default' => 'Explore'],
         'home.hero.resources_label' => ['label' => 'Hero resources link', 'type' => 'text', 'default' => 'Access resources'],
-        'home.hero.stakeholder_label' => ['label' => 'Hero stakeholder link', 'type' => 'text', 'default' => 'Become a stakeholder'],
         'home.hero.trust_one' => ['label' => 'Hero trust item 1', 'type' => 'text', 'default' => 'National institution'],
         'home.hero.trust_two' => ['label' => 'Hero trust item 2', 'type' => 'text', 'default' => 'Standards-led'],
         'home.hero.trust_three' => ['label' => 'Hero trust item 3', 'type' => 'text', 'default' => '36 states and the FCT'],
@@ -90,8 +87,6 @@ return [
         'home.about.standard_label' => ['label' => 'Standard badge label', 'type' => 'text', 'default' => 'Foundation standard'],
         'home.about.standard_value' => ['label' => 'Standard badge value', 'type' => 'text', 'default' => '2017'],
         'home.about.cta_label' => ['label' => 'Primary button label', 'type' => 'text', 'default' => 'About the Council'],
-        'home.about.secondary_eyebrow' => ['label' => 'Secondary button eyebrow', 'type' => 'text', 'default' => 'Discover'],
-        'home.about.secondary_label' => ['label' => 'Secondary button label', 'type' => 'text', 'default' => 'Our mandate'],
 
         // Homepage: programme band
         'home.band.eyebrow' => ['label' => 'Eyebrow', 'type' => 'text', 'default' => 'National Addressing Programme'],
@@ -123,7 +118,6 @@ return [
         'home.coverage.legend_assessment' => ['label' => 'Legend: assessment', 'type' => 'text', 'default' => 'Assessment'],
         'home.coverage.legend_engagement' => ['label' => 'Legend: engagement', 'type' => 'text', 'default' => 'Engagement'],
         'home.coverage.note' => ['label' => 'Tracker note', 'type' => 'textarea', 'default' => 'Indicative implementation tracker for demonstration. Verified figures are maintained by the Secretariat.'],
-        'home.coverage.cta_label' => ['label' => 'Button label', 'type' => 'text', 'default' => 'Explore states and LGAs'],
         'home.coverage.map_caption' => ['label' => 'Map caption', 'type' => 'text', 'default' => 'Nigeria: 36 states and the Federal Capital Territory'],
         'home.coverage.map_attribution' => ['label' => 'Map attribution', 'type' => 'text', 'default' => 'Boundaries: geoBoundaries / GRID3 (CC BY 4.0)'],
 
@@ -160,7 +154,6 @@ return [
         'home.cta.eyebrow' => ['label' => 'Eyebrow', 'type' => 'text', 'default' => 'Stakeholder engagement'],
         'home.cta.heading' => ['label' => 'Heading', 'type' => 'text', 'default' => 'Building a reliable national addressing system requires collaboration.'],
         'home.cta.description' => ['label' => 'Description', 'type' => 'textarea', 'default' => 'Government, businesses, communities and citizens all have a role to play. Join the national conversation on standards, implementation and digital addressing.'],
-        'home.cta.primary_label' => ['label' => 'Primary button label', 'type' => 'text', 'default' => 'Become a stakeholder'],
         'home.cta.secondary_label' => ['label' => 'Secondary button label', 'type' => 'text', 'default' => 'Contact the Council'],
         'home.cta.tertiary_label' => ['label' => 'Tertiary link label', 'type' => 'text', 'default' => 'Partnership opportunities'],
 
@@ -418,7 +411,7 @@ return [
             'global.header_verify_full', 'global.header_verify_short', 'global.announcement_federal', 'global.announcement_official',
             'global.mobile_verify_label', 'global.mobile_publications_label', 'global.sample_code', 'global.sample_address',
             'global.newsletter_eyebrow', 'global.newsletter_heading', 'global.newsletter_placeholder', 'global.newsletter_button',
-            'global.newsletter_note', 'global.portal_label', 'global.footer_verify_label', 'global.footer_enquiry_label',
+            'global.newsletter_note', 'global.footer_enquiry_label',
             'global.footer_legal', 'global.copyright', 'footer.contact_heading', 'footer.privacy_label', 'footer.terms_label', 'footer.accessibility_label',
         ]],
         'home_sections' => ['label' => 'Homepage — Section visibility', 'description' => 'Turn entire homepage sections on or off without deleting their content.', 'fields' => [
@@ -428,7 +421,7 @@ return [
         ]],
         'home_hero' => ['label' => 'Homepage — Hero', 'description' => 'Extra labels and image around the editable hero slides.', 'fields' => [
             'home.hero.highlight', 'home.hero.fallback_image', 'home.hero.explore_label', 'home.hero.resources_label',
-            'home.hero.stakeholder_label', 'home.hero.trust_one', 'home.hero.trust_two', 'home.hero.trust_three',
+            'home.hero.trust_one', 'home.hero.trust_two', 'home.hero.trust_three',
             'home.hero.image_badge_top', 'home.hero.image_badge_bottom', 'home.hero.verify_label', 'home.hero.verify_badge',
             'home.hero.verify_link_label', 'home.hero.slider_label',
         ]],
@@ -436,7 +429,6 @@ return [
         'home_about' => ['label' => 'Homepage — About the Council', 'fields' => [
             'home.about.eyebrow', 'home.about.heading', 'home.about.body', 'home.about.points', 'home.about.image',
             'home.about.stat_label', 'home.about.standard_label', 'home.about.standard_value', 'home.about.cta_label',
-            'home.about.secondary_eyebrow', 'home.about.secondary_label',
         ]],
         'home_band' => ['label' => 'Homepage — Programme band', 'fields' => [
             'home.band.eyebrow', 'home.band.heading', 'home.band.description', 'home.band.points', 'home.band.image',
@@ -450,7 +442,7 @@ return [
             'home.coverage.stat_one_label', 'home.coverage.stat_two_value', 'home.coverage.stat_two_label',
             'home.coverage.stat_three_label', 'home.coverage.legend_advanced', 'home.coverage.legend_implementation',
             'home.coverage.legend_assessment', 'home.coverage.legend_engagement', 'home.coverage.note',
-            'home.coverage.cta_label', 'home.coverage.map_caption', 'home.coverage.map_attribution',
+            'home.coverage.map_caption', 'home.coverage.map_attribution',
         ]],
         'home_verification' => ['label' => 'Homepage — Address verification', 'fields' => [
             'home.verify.eyebrow', 'home.verify.heading', 'home.verify.description', 'home.verify.trust_one',
@@ -466,7 +458,7 @@ return [
             'home.publications.browse_label',
         ]],
         'home_cta' => ['label' => 'Homepage — Stakeholder call to action', 'fields' => [
-            'home.cta.eyebrow', 'home.cta.heading', 'home.cta.description', 'home.cta.primary_label',
+            'home.cta.eyebrow', 'home.cta.heading', 'home.cta.description',
             'home.cta.secondary_label', 'home.cta.tertiary_label',
         ]],
         'home_partners' => ['label' => 'Homepage — Partners', 'fields' => ['home.partners.heading', 'home.partners.subheading']],

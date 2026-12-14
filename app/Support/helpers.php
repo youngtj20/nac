@@ -45,8 +45,14 @@ if (! function_exists('content')) {
     {
         $field = config('site_content.fields', [])[$key] ?? [];
         $fallback = $default ?? ($field['default'] ?? '');
+        $storedKey = "content.{$key}";
+        $settings = settings();
 
-        return (string) setting("content.{$key}", $fallback);
+        if (array_key_exists($storedKey, $settings)) {
+            return (string) $settings[$storedKey];
+        }
+
+        return (string) $fallback;
     }
 }
 

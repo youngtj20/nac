@@ -20,9 +20,11 @@ class ContentController extends Controller
             $group['fields'] = collect($group['fields'])
                 ->mapWithKeys(function (string $key) use ($fields, $saved) {
                     $field = $fields[$key] ?? ['label' => $key, 'type' => 'text', 'default' => ''];
-                    $stored = $saved["content.{$key}"] ?? null;
+                    $storedKey = "content.{$key}";
+                    $hasStored = array_key_exists($storedKey, $saved);
+                    $stored = $hasStored ? $saved[$storedKey] : null;
                     $field['key'] = $key;
-                    $field['value'] = $stored ?? ($field['default'] ?? '');
+                    $field['value'] = $hasStored ? (string) $stored : ($field['default'] ?? '');
                     $field['stored'] = $stored;
                     $field['id'] = str_replace('.', '_', $key);
 
